@@ -1,0 +1,609 @@
+[
+  {
+    "id": 1,
+    "cat": "bonnet",
+    "name": "Bonnet Automne",
+    "price": 28,
+    "tones": [
+      "#E7DDC8",
+      "#C8A45A"
+    ],
+    "desc": "Bonnet côtelé en laine chaude, doublure douce. Idéal pour les matins frais.",
+    "sizes": [
+      "Unique"
+    ]
+  },
+  {
+    "id": 2,
+    "cat": "haut",
+    "name": "Crop top Lila",
+    "price": 34,
+    "tones": [
+      "#EFE4DE",
+      "#A56445"
+    ],
+    "desc": "Crop top ajouré à manches longues, parfait superposé ou seul l'été.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 3,
+    "cat": "jupe",
+    "name": "Jupe Terre",
+    "price": 42,
+    "tones": [
+      "#E9E3D2",
+      "#7E8A58"
+    ],
+    "desc": "Jupe mi-longue à motif ajouré, doublure intérieure incluse.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 4,
+    "cat": "robe",
+    "name": "Robe Soleil",
+    "price": 68,
+    "tones": [
+      "#F1E9D6",
+      "#C8A45A"
+    ],
+    "desc": "Robe longue à bretelles fines, point ajouré du buste à l'ourlet.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 5,
+    "cat": "bikini",
+    "name": "Bikini Riviera",
+    "price": 45,
+    "tones": [
+      "#E3E8D6",
+      "#7E8A58"
+    ],
+    "desc": "Ensemble deux pièces, laine texturée à séchage rapide, doublure intégrée.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 6,
+    "cat": "bonnet",
+    "name": "Bonnet Câlin",
+    "price": 26,
+    "tones": [
+      "#EAD9C9",
+      "#A56445"
+    ],
+    "desc": "Bonnet oversize à pompon, tricot serré pour un maximum de chaleur.",
+    "sizes": [
+      "Unique"
+    ]
+  },
+  {
+    "id": 7,
+    "cat": "haut",
+    "name": "Haut Dune",
+    "price": 36,
+    "tones": [
+      "#EDE6D4",
+      "#D8C7AA"
+    ],
+    "desc": "Haut col rond sans manches, coupe fluide, coton recyclé.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 8,
+    "cat": "robe",
+    "name": "Robe Récolte",
+    "price": 74,
+    "tones": [
+      "#E6E1CE",
+      "#5c6540"
+    ],
+    "desc": "Robe longue manches ballon, ceinture assortie fournie.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 9,
+    "cat": "jupe",
+    "name": "Jupe Sable",
+    "price": 39,
+    "tones": [
+      "#F0E8D9",
+      "#C8A45A"
+    ],
+    "desc": "Jupe courte évasée, taille haute élastique, parfaite en toute saison.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 10,
+    "cat": "bikini",
+    "name": "Bikini Lagon",
+    "price": 48,
+    "tones": [
+      "#E1E7DA",
+      "#A56445"
+    ],
+    "desc": "Haut triangle et bas taille basse, finitions bord-côte.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 11,
+    "cat": "sac",
+    "name": "Sac Tote Rosée",
+    "price": 45,
+    "tones": [
+      "#E7D5CE",
+      "#EFE7DA"
+    ],
+    "img": "images/product-02.jpg",
+    "desc": "Sac tote en coton crocheté, rayures rose poudré et ivoire, anses renforcées et étiquette signature cousue main.",
+    "sizes": [
+      "Unique"
+    ]
+  },
+  {
+    "id": 12,
+    "cat": "bonnet",
+    "name": "Bob Fleur Pastel",
+    "price": 34,
+    "tones": [
+      "#F3D9DE",
+      "#F8ECE3"
+    ],
+    "img": "images/product-03.jpg",
+    "desc": "Bob en crochet à rayures rose pastel et ivoire, orné d'une fleur crochetée à la main. Bord souple, coupe unisexe.",
+    "sizes": [
+      "Unique"
+    ]
+  },
+  {
+    "id": 13,
+    "cat": "jupe",
+    "name": "Jupe Sauge Rayée",
+    "price": 55,
+    "tones": [
+      "#E8E6DA",
+      "#8A9468"
+    ],
+    "img": "images/product-04.jpg",
+    "desc": "Jupe crochetée à rayures blanc cassé et vert olive, bordure festonnée orange et liens à nouer sur le côté.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 14,
+    "cat": "haut",
+    "name": "Haut Licou Ajouré",
+    "price": 39,
+    "tones": [
+      "#EDE4D4",
+      "#D8A9A0"
+    ],
+    "img": "images/product-05.jpg",
+    "desc": "Haut licou en crochet ajouré, liens à nouer dans le cou et dans le dos. Disponible en écru, chocolat et rose.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 15,
+    "cat": "haut",
+    "name": "Bralette Fleur Rose",
+    "price": 29,
+    "tones": [
+      "#EAD9CE",
+      "#D89AA0"
+    ],
+    "img": "images/product-06.jpg",
+    "desc": "Bralette crochetée en granny square rose et écru, ornée d'une fleur au centre. Fermeture liens dans le dos.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 16,
+    "cat": "bikini",
+    "name": "Ensemble Terra",
+    "price": 75,
+    "tones": [
+      "#C98B4A",
+      "#E7D3B0"
+    ],
+    "img": "images/product-07.jpg",
+    "desc": "Ensemble bikini deux pièces dégradé terracotta et beige, finitions à volants et perles en bois. Bonnet assorti à volants inclus.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 17,
+    "cat": "robe",
+    "name": "Robe Émeraude",
+    "price": 95,
+    "tones": [
+      "#3C4A31",
+      "#5C6B45"
+    ],
+    "img": "images/product-08.jpg",
+    "desc": "Robe longue crochetée verte émeraude, découpe cut-out à la taille, fente latérale et liens ajustables.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 18,
+    "cat": "ensemble",
+    "name": "Ensemble Riviera Bleu",
+    "price": 72,
+    "tones": [
+      "#5C86B8",
+      "#1B1B1B"
+    ],
+    "img": "images/product-09.jpg",
+    "desc": "Ensemble bandeau bicolore bleu dégradé et short noir, laçage central et liens à la taille.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 19,
+    "cat": "ensemble",
+    "name": "Ensemble Marinière Cap Vert",
+    "price": 72,
+    "tones": [
+      "#1B2A4A",
+      "#E7E2D6"
+    ],
+    "img": "images/product-10.jpg",
+    "desc": "Ensemble bandeau marine, blanc et rouge à fleurs jaunes, short assorti à rayures.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 20,
+    "cat": "sac",
+    "name": "Sac Tote Cacao",
+    "price": 42,
+    "tones": [
+      "#4A3324",
+      "#6B4E36"
+    ],
+    "img": "images/product-11.jpg",
+    "desc": "Sac tote en filet crocheté brun cacao, anses renforcées et étiquette signature cousue main.",
+    "sizes": [
+      "Unique"
+    ]
+  },
+  {
+    "id": 21,
+    "cat": "sac",
+    "name": "Sac Tote Ivoire",
+    "price": 42,
+    "tones": [
+      "#EFE8D8",
+      "#F8F5EF"
+    ],
+    "img": "images/product-12.jpg",
+    "desc": "Sac tote en filet crocheté écru, anses renforcées et étiquette signature cousue main.",
+    "sizes": [
+      "Unique"
+    ]
+  },
+  {
+    "id": 22,
+    "cat": "haut",
+    "name": "Haut Coquillage Rosé",
+    "price": 32,
+    "tones": [
+      "#E8CFC2",
+      "#C97A83"
+    ],
+    "img": "images/product-13.jpg",
+    "desc": "Haut licou dégradé rose et écru, bordure festonnée et fleur crochetée au centre, liens à nouer.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 23,
+    "cat": "haut",
+    "name": "Haut Triangle Fleur Écru",
+    "price": 32,
+    "tones": [
+      "#F0E9DC",
+      "#D9A6AE"
+    ],
+    "img": "images/product-14.jpg",
+    "desc": "Haut triangle en crochet ajouré écru et rose, fleur appliquée au centre, liens dans le cou et le dos.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 24,
+    "cat": "ensemble",
+    "name": "Ensemble Fuchsia",
+    "price": 72,
+    "tones": [
+      "#1E6FA8",
+      "#C4126B"
+    ],
+    "img": "images/product-15.jpg",
+    "desc": "Ensemble crop top bleu canard et jupe mi-longue fuchsia, liens à nouer dans le cou.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 25,
+    "cat": "ensemble",
+    "name": "Ensemble Carnaval",
+    "price": 72,
+    "tones": [
+      "#B31E2A",
+      "#1C3F73"
+    ],
+    "img": "images/product-16.jpg",
+    "desc": "Ensemble bikini triangle multicolore et jupe portefeuille assortie à rayures, liens à nouer à la taille.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 26,
+    "cat": "ensemble",
+    "name": "Ensemble Combi Rayée",
+    "price": 72,
+    "tones": [
+      "#7C93AE",
+      "#B7BB6E"
+    ],
+    "img": "images/product-17.jpg",
+    "desc": "Ensemble crop top asymétrique et pantalon large rayé bleu, vert olive et écru, ceinture à nouer.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 27,
+    "cat": "ensemble",
+    "name": "Ensemble Moutarde Volanté",
+    "price": 72,
+    "tones": [
+      "#A9772E",
+      "#F1ECE2"
+    ],
+    "img": "images/product-18.jpg",
+    "desc": "Ensemble bandeau et short moutarde, bordures à volants blancs contrastés.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 28,
+    "cat": "short",
+    "name": "Short Olive Festonné",
+    "price": 32,
+    "tones": [
+      "#5C6B3A",
+      "#EFE8D8"
+    ],
+    "img": "images/product-19.jpg",
+    "desc": "Short crocheté vert olive, bordure festonnée écrue et liens à nouer perlés.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 29,
+    "cat": "short",
+    "name": "Short Écru Liseré",
+    "price": 32,
+    "tones": [
+      "#EFE6D3",
+      "#C97A3E"
+    ],
+    "img": "images/product-20.jpg",
+    "desc": "Short crocheté écru, liseré orange en bordure et liens assortis.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 30,
+    "cat": "short",
+    "name": "Short Mauve Rayé",
+    "price": 32,
+    "tones": [
+      "#C79FA0",
+      "#EFE6D3"
+    ],
+    "img": "images/product-21.jpg",
+    "desc": "Short crocheté à rayures mauve et écru, taille haute à liens.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 31,
+    "cat": "sac",
+    "name": "Sac Tote Naturel",
+    "price": 45,
+    "tones": [
+      "#EFE7D8",
+      "#F8F5EF"
+    ],
+    "img": "images/product-22.jpg",
+    "desc": "Sac tote en filet crocheté écru, anses longues, idéal plage ou marché.",
+    "sizes": [
+      "Unique"
+    ]
+  },
+  {
+    "id": 32,
+    "cat": "haut",
+    "name": "Gilet Écru Cloché",
+    "price": 36,
+    "tones": [
+      "#EFE8D8",
+      "#E0D6C0"
+    ],
+    "img": "images/product-23.jpg",
+    "desc": "Gilet crocheté écru à manches longues évasées, fermeture liens sur le devant.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 33,
+    "cat": "haut",
+    "name": "Boléro Dégradé Corail",
+    "price": 36,
+    "tones": [
+      "#D9598C",
+      "#E8703E"
+    ],
+    "img": "images/product-24.jpg",
+    "desc": "Haut asymétrique une épaule, dégradé rose à corail, liens ajustables sur les côtés.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 34,
+    "cat": "haut",
+    "name": "Crop Top Granny Cacao",
+    "price": 45,
+    "tones": [
+      "#4A3324",
+      "#EFE8D8"
+    ],
+    "img": "images/product-25.jpg",
+    "desc": "Crop top licou en granny square marron et écru, liens à nouer dans le cou et le dos.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 35,
+    "cat": "haut",
+    "name": "Chemise Homme Ajourée",
+    "price": 45,
+    "tones": [
+      "#D8C39C",
+      "#EFE3C8"
+    ],
+    "img": "images/product-26.jpg",
+    "desc": "Chemise homme en crochet ajouré beige, manches courtes, boutonnée, col italien.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 36,
+    "cat": "robe",
+    "name": "Robe Bonbon Chaînette",
+    "price": 78,
+    "tones": [
+      "#D94F7A",
+      "#E888A6"
+    ],
+    "img": "images/product-27.jpg",
+    "desc": "Robe courte crochetée rose bonbon, cut-out chaînette dorée à la taille, ourlet resserré à liens.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ]
+  }
+]
