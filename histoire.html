@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>Notre histoire — Croscha Crochet</title>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">
+      <a href="index.html"><img src="images/logo.jpg" alt="Croscha Crochet" class="brand-logo"></a>
+    </div>
+    <nav class="links" onclick="if(event.target.tagName==='A'){this.classList.remove('mobile-open'); document.querySelector('.burger').classList.remove('open')}">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="histoire.html" class="active">Notre histoire</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6l-1-3H2"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+        <span id="cartCount" class="cart-count" style="display:none">0</span>
+      </button>
+      <button class="burger" onclick="this.classList.toggle('open'); document.querySelector('nav.links').classList.toggle('mobile-open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EN-TÊTE DE PAGE ============ -->
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Depuis le premier point</div>
+    <h1>Notre histoire</h1>
+    <p>D'une aiguille et d'une pelote de laine, à des pièces portées avec fierté.</p>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section class="about" style="margin-top:44px">
+  <div class="wrap">
+    <div class="about-swatch">
+      <img src="images/product-01.jpg" alt="Pièces Croscha Crochet faites main" class="about-img">
+      <p>« Ma grand-mère disait qu'un ouvrage fait à la main garde toujours un peu de la personne qui l'a fait. »</p>
+    </div>
+    <div>
+      <h2>Une histoire de transmission</h2>
+      <p>Tout a commencé bien avant Croscha Crochet — chez notre grand-mère, un dimanche après-midi, une pelote de laine entre les mains. C'est elle qui nous a appris les premiers points, patiemment, assise à la table de la cuisine : le tour en l'air, la maille serrée, le nœud qui ne lâche jamais. On ne savait pas encore que ces après-midis-là deviendraient bien plus qu'un souvenir.</p>
+      <p style="margin-top:16px">Des années plus tard, l'aiguille n'a jamais vraiment quitté nos mains. Ce qui était un moment partagé en famille est devenu une vraie passion, puis une envie : transmettre à notre tour cette douceur et cette lenteur, à travers des pièces qu'on peut porter au quotidien.</p>
+      <p style="margin-top:16px">Croscha Crochet, c'est cet héritage-là. Chaque pièce est encore façonnée à la main, maille après maille, avec la même patience qu'on nous a enseignée — pas de production de masse, pas de raccourcis. Juste du temps, du soin, et beaucoup d'amour, comme au premier jour.</p>
+      <div class="about-stats">
+        <div><span>100%</span><small>FAIT MAIN</small></div>
+        <div><span>1/1</span><small>PIÈCES UNIQUES</small></div>
+        <div><span>0</span><small>PRODUCTION DE MASSE</small></div>
+      </div>
+      <p style="margin-top:26px;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--gold)">Avec amour, comme grand-mère nous l'a appris. ♥</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BOUTIQUE ============ -->
+<section class="section" style="text-align:center">
+  <div class="wrap">
+    <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.4rem)">Envie de découvrir nos pièces ?</h2>
+    <div class="hero-ctas" style="justify-content:center;margin-top:24px">
+      <a href="boutique.html" class="btn btn-primary">Voir la boutique</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <div class="foot-brand">croscha_crochet</div>
+        <p style="margin-top:8px;color:#8a8a80;font-size:0.85rem;max-width:26ch">Handmade with love, depuis chez nous jusque chez vous.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Boutique</h4>
+          <a href="boutique.html">Toute la collection</a>
+          <a href="boutique.html">Nouveautés</a>
+        </div>
+        <div class="foot-col">
+          <h4>Infos</h4>
+          <a href="histoire.html">Notre histoire</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Suivre</h4>
+          <a href="https://www.instagram.com/croscha_crochet/" target="_blank" rel="noopener">Instagram</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Croscha Crochet — tous droits réservés</span>
+      <span>Conçu par Mercurial Touch Agency</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Mon panier</h3>
+    <button class="drawer-close" onclick="closeAll()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+</body>
+</html>

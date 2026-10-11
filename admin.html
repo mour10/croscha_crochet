@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Console — Croscha Crochet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --cream: #F8F5EF;
+    --beige: #D8C7AA;
+    --olive: #7E8A58;
+    --olive-dark: #5c6540;
+    --terracotta: #A56445;
+    --gold: #C8A45A;
+    --ink: #222222;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'Poppins', sans-serif;
+    --danger: #A5424A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--cream); color:var(--ink); font-family:var(--sans);
+    font-weight:300; line-height:1.5; min-height:100vh;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  button{font-family:inherit;cursor:pointer;}
+  input,textarea,select{font-family:inherit;}
+
+  /* ---------- Login ---------- */
+  #loginScreen{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+  }
+  .login-card{
+    background:#fff;border:1px solid rgba(34,34,34,0.08);padding:44px 38px;
+    width:100%;max-width:360px;
+  }
+  .login-card h1{font-family:var(--serif);font-size:1.7rem;color:var(--olive-dark);margin-bottom:6px;}
+  .login-card p.sub{font-size:0.85rem;color:#8a8a80;margin-bottom:28px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:0.78rem;margin-bottom:6px;color:#5a5a52;}
+  .field input, .field select, .field textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--beige);background:var(--cream);
+    font-size:0.92rem;border-radius:2px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--olive-dark);}
+  .btn{
+    padding:13px 24px;border:none;font-size:0.88rem;border-radius:2px;
+    background:var(--olive-dark);color:var(--cream);width:100%;transition:background .2s;
+  }
+  .btn:hover{background:var(--terracotta);}
+  .btn:disabled{opacity:0.6;cursor:not-allowed;}
+  .btn-secondary{background:none;border:1px solid var(--ink);color:var(--ink);}
+  .error-msg{
+    background:#FBEAEA;color:var(--danger);font-size:0.82rem;padding:10px 14px;
+    margin-bottom:16px;border-radius:2px;display:none;
+  }
+  .error-msg.show{display:block;}
+
+  /* ---------- App shell ---------- */
+  #appScreen{display:none;}
+  header.app-header{
+    position:sticky;top:0;background:rgba(248,245,239,0.95);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(34,34,34,0.08);z-index:20;
+  }
+  .app-header-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+  .app-brand{font-family:var(--serif);font-size:1.3rem;color:var(--olive-dark);}
+  .app-brand span{color:var(--terracotta);font-size:0.7rem;font-family:var(--sans);letter-spacing:0.08em;display:block;margin-top:2px;}
+  .app-user{display:flex;align-items:center;gap:14px;font-size:0.85rem;}
+  .logout-btn{background:none;border:1px solid var(--beige);padding:8px 16px;font-size:0.78rem;border-radius:2px;color:#5a5a52;}
+  .logout-btn:hover{border-color:var(--terracotta);color:var(--terracotta);}
+
+  main{padding:36px 0 80px;}
+
+  /* ---------- Composer (style post réseau social) ---------- */
+  .composer{
+    background:#fff;border:1px solid rgba(34,34,34,0.08);margin-bottom:44px;
+  }
+  .composer-head{padding:20px 24px;border-bottom:1px solid rgba(34,34,34,0.06);}
+  .composer-head h2{font-family:var(--serif);font-size:1.3rem;}
+  .composer-body{padding:24px;display:grid;grid-template-columns:220px 1fr;gap:24px;}
+
+  .media-drop{
+    aspect-ratio:4/5;border:2px dashed var(--beige);border-radius:2px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    cursor:pointer;position:relative;overflow:hidden;background:var(--cream);
+    text-align:center;padding:14px;transition:border-color .2s;
+  }
+  .media-drop:hover{border-color:var(--olive-dark);}
+  .media-drop.has-image{border-style:solid;}
+  .media-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .media-drop .hint{font-size:0.78rem;color:#8a8a80;}
+  .media-drop .hint svg{width:26px;height:26px;margin-bottom:8px;color:#a8a89c;}
+  .media-drop input[type=file]{display:none;}
+  .media-remove{
+    position:absolute;top:8px;right:8px;background:rgba(34,34,34,0.65);color:#fff;
+    border:none;width:26px;height:26px;border-radius:50%;font-size:0.9rem;display:none;z-index:2;
+  }
+  .media-drop.has-image .media-remove{display:block;}
+
+  .composer-fields .row2{display:grid;grid-template-columns:1fr 140px;gap:14px;}
+  .size-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .size-chip{
+    padding:7px 14px;border:1px solid var(--beige);border-radius:999px;font-size:0.78rem;
+    background:#fff;color:#5a5a52;transition:all .15s;
+  }
+  .size-chip.active{background:var(--olive-dark);border-color:var(--olive-dark);color:var(--cream);}
+
+  .composer-foot{
+    padding:16px 24px;border-top:1px solid rgba(34,34,34,0.06);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .composer-foot .btn{width:auto;padding:12px 30px;}
+  .publish-status{font-size:0.8rem;color:#8a8a80;}
+  .publish-status.error{color:var(--danger);}
+  .publish-status.success{color:var(--olive-dark);}
+
+  /* ---------- Feed ---------- */
+  .feed-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .feed-head h2{font-family:var(--serif);font-size:1.3rem;}
+  .feed-head span{font-size:0.8rem;color:#8a8a80;}
+  .feed-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .feed-card{background:#fff;border:1px solid rgba(34,34,34,0.07);position:relative;}
+  .feed-media{aspect-ratio:4/5;overflow:hidden;background:var(--beige);}
+  .feed-media img{width:100%;height:100%;object-fit:cover;display:block;}
+  .feed-body{padding:12px 14px;}
+  .feed-cat{font-size:0.65rem;letter-spacing:0.06em;color:var(--terracotta);}
+  .feed-name{font-family:var(--serif);font-size:1rem;margin:2px 0;}
+  .feed-price{font-size:0.85rem;font-weight:500;}
+  .feed-delete{
+    position:absolute;top:8px;right:8px;background:rgba(255,255,255,0.9);border:1px solid rgba(34,34,34,0.15);
+    width:28px;height:28px;border-radius:50%;font-size:0.85rem;color:var(--danger);
+  }
+  .feed-delete:hover{background:var(--danger);color:#fff;border-color:var(--danger);}
+  .feed-empty{color:#8a8a80;font-size:0.9rem;padding:30px 0;}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);
+    background:var(--ink);color:var(--cream);padding:14px 26px;font-size:0.85rem;
+    opacity:0;transition:all .3s;z-index:120;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:720px){
+    .composer-body{grid-template-columns:1fr;}
+    .media-drop{aspect-ratio:16/10;}
+    .feed-grid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>Console Croscha</h1>
+    <p class="sub">Connecte-toi pour publier ou gérer le catalogue.</p>
+    <div class="error-msg" id="loginError"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label>Identifiant</label>
+        <input type="text" id="loginUser" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Mot de passe</label>
+        <input type="password" id="loginPass" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn" id="loginBtn">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appScreen">
+  <header class="app-header">
+    <div class="wrap app-header-row">
+      <div class="app-brand">croscha_crochet<span>CONSOLE D'ADMINISTRATION</span></div>
+      <div class="app-user">
+        <span id="userLabel"></span>
+        <button class="logout-btn" id="logoutBtn">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Composer -->
+    <section class="composer">
+      <div class="composer-head"><h2>Nouveau produit</h2></div>
+      <form id="publishForm">
+        <div class="composer-body">
+          <label class="media-drop" id="mediaDrop">
+            <button type="button" class="media-remove" id="mediaRemove">✕</button>
+            <img id="mediaPreview" style="display:none">
+            <div class="hint" id="mediaHint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5-4 4-3-3-6 6"/></svg>
+              Ajouter une photo
+            </div>
+            <input type="file" id="mediaInput" accept="image/*">
+          </label>
+
+          <div class="composer-fields">
+            <div class="field">
+              <label>Nom du produit</label>
+              <input type="text" id="fName" placeholder="ex : Bonnet Automne" required>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label>Catégorie</label>
+                <select id="fCat" required>
+                  <option value="haut">Haut</option>
+                  <option value="jupe">Jupe</option>
+                  <option value="robe">Robe</option>
+                  <option value="bonnet">Bonnet</option>
+                  <option value="bikini">Bikini</option>
+                  <option value="sac">Sac</option>
+                  <option value="ensemble">Ensemble</option>
+                  <option value="short">Short</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Prix (€)</label>
+                <input type="number" id="fPrice" min="1" step="1" placeholder="45" required>
+              </div>
+            </div>
+            <div class="field">
+              <label>Description</label>
+              <textarea id="fDesc" rows="3" placeholder="Matière, détails, coupe..."></textarea>
+            </div>
+            <div class="field">
+              <label>Tailles disponibles</label>
+              <div class="size-chips" id="sizeChips">
+                <button type="button" class="size-chip" data-size="Unique">Unique</button>
+                <button type="button" class="size-chip" data-size="XS">XS</button>
+                <button type="button" class="size-chip" data-size="S">S</button>
+                <button type="button" class="size-chip" data-size="M">M</button>
+                <button type="button" class="size-chip" data-size="L">L</button>
+                <button type="button" class="size-chip" data-size="XL">XL</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Disponibilité</label>
+              <div class="size-chips" id="availChips">
+                <button type="button" class="size-chip avail-chip active" data-avail="stock">En stock (expédié sous 4 à 5 jours)</button>
+                <button type="button" class="size-chip avail-chip" data-avail="commande">Fait sur commande (2-3 semaines)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="composer-foot">
+          <span class="publish-status" id="publishStatus"></span>
+          <button type="submit" class="btn" id="publishBtn">Publier</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Feed -->
+    <section>
+      <div class="feed-head">
+        <h2>Catalogue actuel</h2>
+        <span id="feedCount"></span>
+      </div>
+      <div class="feed-grid" id="feedGrid"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_BASE = '';
+let TOKEN = localStorage.getItem('croscha_admin_token');
+let USERNAME = localStorage.getItem('croscha_admin_user');
+let selectedSizes = new Set();
+let selectedImage = null; // { dataUrl, mime }
+
+/* ---------------- UI helpers ---------------- */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._t);
+  window._t = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function setPublishStatus(msg, type){
+  const el = document.getElementById('publishStatus');
+  el.textContent = msg || '';
+  el.className = 'publish-status' + (type ? ' ' + type : '');
+}
+
+/* ---------------- Auth ---------------- */
+function showApp(){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+  document.getElementById('userLabel').textContent = USERNAME || '';
+  loadFeed();
+}
+function showLogin(){
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('appScreen').style.display = 'none';
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('loginUser').value.trim();
+  const password = document.getElementById('loginPass').value;
+  const errEl = document.getElementById('loginError');
+  errEl.classList.remove('show');
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Connexion...';
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Erreur de connexion');
+    TOKEN = data.token;
+    USERNAME = data.username;
+    localStorage.setItem('croscha_admin_token', TOKEN);
+    localStorage.setItem('croscha_admin_user', USERNAME);
+    showApp();
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.add('show');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Se connecter';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem('croscha_admin_token');
+  localStorage.removeItem('croscha_admin_user');
+  TOKEN = null; USERNAME = null;
+  showLogin();
+});
+
+/* ---------------- Composer : image ---------------- */
+const mediaDrop = document.getElementById('mediaDrop');
+const mediaInput = document.getElementById('mediaInput');
+const mediaPreview = document.getElementById('mediaPreview');
+const mediaHint = document.getElementById('mediaHint');
+const mediaRemove = document.getElementById('mediaRemove');
+
+mediaInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  resizeImage(file, 900, 0.78).then(({ dataUrl, mime }) => {
+    selectedImage = { dataUrl, mime };
+    mediaPreview.src = dataUrl;
+    mediaPreview.style.display = 'block';
+    mediaHint.style.display = 'none';
+    mediaDrop.classList.add('has-image');
+  });
+});
+
+mediaRemove.addEventListener('click', (e) => {
+  e.preventDefault(); e.stopPropagation();
+  selectedImage = null;
+  mediaInput.value = '';
+  mediaPreview.style.display = 'none';
+  mediaHint.style.display = 'flex';
+  mediaDrop.classList.remove('has-image');
+});
+
+function resizeImage(file, maxWidth, quality){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round(height * (maxWidth / width));
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        resolve({ dataUrl, mime: 'image/jpeg' });
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------------- Composer : tailles ---------------- */
+document.getElementById('sizeChips').addEventListener('click', (e) => {
+  const chip = e.target.closest('.size-chip');
+  if (!chip) return;
+  const size = chip.dataset.size;
+  if (selectedSizes.has(size)) {
+    selectedSizes.delete(size);
+    chip.classList.remove('active');
+  } else {
+    selectedSizes.add(size);
+    chip.classList.add('active');
+  }
+});
+
+/* ---------------- Composer : disponibilité ---------------- */
+let selectedAvail = 'stock';
+const STOCK_CATS = ['jupe', 'short', 'bonnet', 'bikini', 'haut', 'sac'];
+
+document.getElementById('availChips').addEventListener('click', (e) => {
+  const chip = e.target.closest('.avail-chip');
+  if (!chip) return;
+  selectedAvail = chip.dataset.avail;
+  document.querySelectorAll('.avail-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+});
+
+// Suggère automatiquement une disponibilité par défaut selon la catégorie choisie
+// (l'utilisateur peut toujours la changer manuellement ensuite)
+document.getElementById('fCat').addEventListener('change', (e) => {
+  const suggested = STOCK_CATS.includes(e.target.value) ? 'stock' : 'commande';
+  selectedAvail = suggested;
+  document.querySelectorAll('.avail-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.avail === suggested);
+  });
+});
+
+/* ---------------- Composer : publication ---------------- */
+document.getElementById('publishForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const cat = document.getElementById('fCat').value;
+  const price = document.getElementById('fPrice').value;
+  const desc = document.getElementById('fDesc').value.trim();
+
+  if (!selectedImage) { setPublishStatus('Ajoute une photo avant de publier.', 'error'); return; }
+  if (!name || !price) { setPublishStatus('Nom et prix sont obligatoires.', 'error'); return; }
+
+  const btn = document.getElementById('publishBtn');
+  btn.disabled = true; btn.textContent = 'Publication...';
+  setPublishStatus('Envoi en cours...', '');
+
+  try {
+    const res = await fetch('/api/publish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN },
+      body: JSON.stringify({
+        name, cat, price,
+        desc,
+        sizes: Array.from(selectedSizes),
+        availability: selectedAvail,
+        imageBase64: selectedImage.dataUrl,
+        imageMime: selectedImage.mime,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Échec de la publication');
+
+    prependFeedItem(data.product);
+    setPublishStatus('Publié ! En ligne sur le site dans ~30 secondes (redéploiement automatique).', 'success');
+    showToast('Produit publié ✓');
+    resetComposer();
+  } catch (err) {
+    setPublishStatus(err.message, 'error');
+    if (/session/i.test(err.message)) { setTimeout(showLogin, 1200); }
+  } finally {
+    btn.disabled = false; btn.textContent = 'Publier';
+  }
+});
+
+function resetComposer(){
+  document.getElementById('fName').value = '';
+  document.getElementById('fPrice').value = '';
+  document.getElementById('fDesc').value = '';
+  document.getElementById('fCat').value = 'haut';
+  document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+  selectedSizes.clear();
+  selectedAvail = 'stock';
+  document.querySelectorAll('.avail-chip').forEach(c => c.classList.toggle('active', c.dataset.avail === 'stock'));
+  selectedImage = null;
+  mediaInput.value = '';
+  mediaPreview.style.display = 'none';
+  mediaHint.style.display = 'flex';
+  mediaDrop.classList.remove('has-image');
+}
+
+/* ---------------- Feed ---------------- */
+const labelFor = { haut:'Haut', robe:'Robe', jupe:'Jupe', bonnet:'Bonnet', bikini:'Bikini', sac:'Sac', ensemble:'Ensemble', short:'Short' };
+
+async function loadFeed(){
+  try {
+    const res = await fetch('/products.json?_=' + Date.now());
+    const products = await res.json();
+    renderFeed(products.slice().reverse());
+  } catch {
+    document.getElementById('feedGrid').innerHTML = '<p class="feed-empty">Impossible de charger le catalogue.</p>';
+  }
+}
+
+function renderFeed(products){
+  const grid = document.getElementById('feedGrid');
+  document.getElementById('feedCount').textContent = products.length + ' produit' + (products.length > 1 ? 's' : '');
+  if (!products.length) {
+    grid.innerHTML = '<p class="feed-empty">Aucun produit pour le moment.</p>';
+    return;
+  }
+  grid.innerHTML = products.map(p => feedCardHtml(p)).join('');
+}
+
+function feedCardHtml(p){
+  const imgSrc = p.img || '';
+  return `
+    <div class="feed-card" data-id="${p.id}">
+      <button class="feed-delete" onclick="deleteProduct(${p.id})" title="Supprimer">✕</button>
+      <div class="feed-media">${imgSrc ? `<img src="${imgSrc}" alt="${escapeHtml(p.name)}">` : ''}</div>
+      <div class="feed-body">
+        <div class="feed-cat">${(labelFor[p.cat] || p.cat).toUpperCase()}</div>
+        <div class="feed-name">${escapeHtml(p.name)}</div>
+        <div class="feed-price">${p.price} €</div>
+      </div>
+    </div>`;
+}
+
+function prependFeedItem(product){
+  const grid = document.getElementById('feedGrid');
+  const empty = grid.querySelector('.feed-empty');
+  if (empty) empty.remove();
+  grid.insertAdjacentHTML('afterbegin', feedCardHtml(product));
+  const countEl = document.getElementById('feedCount');
+  const current = grid.querySelectorAll('.feed-card').length;
+  countEl.textContent = current + ' produit' + (current > 1 ? 's' : '');
+}
+
+async function deleteProduct(id){
+  if (!confirm('Supprimer ce produit du catalogue ?')) return;
+  try {
+    const res = await fetch('/api/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN },
+      body: JSON.stringify({ id }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Échec de la suppression');
+    document.querySelector(`.feed-card[data-id="${id}"]`)?.remove();
+    showToast('Produit supprimé ✓ (en ligne dans ~30 secondes)');
+  } catch (err) {
+    showToast('Erreur : ' + err.message);
+  }
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+/* ---------------- Boot ---------------- */
+if (TOKEN) { showApp(); } else { showLogin(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>Croscha Crochet — Fait main, avec amour</title>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">
+      <a href="index.html"><img src="images/logo.jpg" alt="Croscha Crochet" class="brand-logo"></a>
+    </div>
+    <nav class="links" onclick="if(event.target.tagName==='A'){this.classList.remove('mobile-open'); document.querySelector('.burger').classList.remove('open')}">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="histoire.html">Notre histoire</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6l-1-3H2"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+        <span id="cartCount" class="cart-count" style="display:none">0</span>
+      </button>
+      <button class="burger" onclick="this.classList.toggle('open'); document.querySelector('nav.links').classList.toggle('mobile-open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Pièces en édition limitée</div>
+      <h1 class="hero-title">Le crochet,<br><em>façonné</em> à la main</h1>
+      <p class="lead">Hauts, robes, jupes, bonnets et bikinis tissés maille après maille. Chaque pièce Croscha Crochet est unique, comme celle qui la porte.</p>
+      <div class="hero-ctas">
+        <a href="boutique.html" class="btn btn-primary">Découvrir la boutique</a>
+        <a href="histoire.html" class="btn btn-outline">Notre histoire</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="ring"></div>
+      <img src="images/logo.jpg" alt="Croscha Crochet — Handmade with love" class="hero-logo-img">
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top:70px">
+    <div class="line"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a5 5 0 0110-1 5 5 0 0110 1c0 6-8 11-8 11z"/></svg>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ============ APERÇU BOUTIQUE ============ -->
+<section class="section" style="padding-top:36px">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Quelques pièces du moment</h2>
+      <p>Un avant-goût de la boutique — tout est fait main, en quantité limitée.</p>
+    </div>
+    <div class="grid" id="featuredGrid"></div>
+    <div class="hero-ctas" style="justify-content:center;margin-top:40px">
+      <a href="boutique.html" class="btn btn-primary">Voir toute la boutique</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEASER À PROPOS ============ -->
+<section class="about">
+  <div class="wrap">
+    <div class="about-swatch">
+      <img src="images/product-01.jpg" alt="Pièces Croscha Crochet faites main" class="about-img">
+      <p>« Ma grand-mère disait qu'un ouvrage fait à la main garde toujours un peu de la personne qui l'a fait. »</p>
+    </div>
+    <div>
+      <h2>Une histoire de famille</h2>
+      <p>Croscha Crochet est né d'un après-midi chez notre grand-mère, une pelote de laine entre les mains. Cette passion transmise avec patience est devenue, des années plus tard, une marque façonnée avec le même amour.</p>
+      <div class="about-stats">
+        <div><span>100%</span><small>FAIT MAIN</small></div>
+        <div><span>1/1</span><small>PIÈCES UNIQUES</small></div>
+        <div><span>0</span><small>PRODUCTION DE MASSE</small></div>
+      </div>
+      <div class="hero-ctas" style="margin-top:30px">
+        <a href="histoire.html" class="btn btn-outline" style="border-color:rgba(248,245,239,0.4);color:var(--cream)">Toute notre histoire →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeAll()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <div class="foot-brand">croscha_crochet</div>
+        <p style="margin-top:8px;color:#8a8a80;font-size:0.85rem;max-width:26ch">Handmade with love, depuis chez nous jusque chez vous.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Boutique</h4>
+          <a href="boutique.html">Toute la collection</a>
+          <a href="boutique.html">Nouveautés</a>
+        </div>
+        <div class="foot-col">
+          <h4>Infos</h4>
+          <a href="histoire.html">Notre histoire</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Suivre</h4>
+          <a href="https://www.instagram.com/croscha_crochet/" target="_blank" rel="noopener">Instagram</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Croscha Crochet — tous droits réservés</span>
+      <span>Conçu par Mercurial Touch Agency</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Mon panier</h3>
+    <button class="drawer-close" onclick="closeAll()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
