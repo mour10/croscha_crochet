@@ -1,18 +1,24 @@
+document.documentElement.classList.add("js-on");
 /* =================================================================
    Croscha Crochet — logique partagée entre toutes les pages
    (panier, menu mobile, toast, et catalogue si la page en a un)
    ================================================================= */
 
+/* ===== RÉGLAGE : numéro WhatsApp qui reçoit les commandes =====
+   Format international, chiffres uniquement, sans + ni espaces (ex. "31612345678").
+   Laisser vide ("") : en attendant, la commande est envoyée par e-mail à crochet.croscha@gmail.com. */
+const WHATSAPP_NUMBER = "";
+
 const iconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.6 1.6 3.6 2 4.8.8s.4-3.6-1.2-3.6-2.4 2.4-.8 4"/></svg>`;
 
-const labelFor = (cat) => ({
+const labelFor = (cat) => t({
   haut: "Haut", robe: "Robe", jupe: "Jupe", bonnet: "Bonnet",
-  bikini: "Bikini", sac: "Sac", ensemble: "Ensemble", short: "Short",
+  bikini: "Bikini", sac: "Sac", ensemble: "Ensemble", short: "Short & pantalon",
 }[cat] || cat);
 
 function availBadgeHtml(p) {
   const avail = p.availability === "commande" ? "commande" : "stock";
-  const label = avail === "commande" ? "Fait sur commande · 2-3 semaines" : "En stock · expédié sous 4 à 5 jours";
+  const label = avail === "commande" ? t("Fait sur commande · 2-3 semaines") : t("En stock · expédié sous 4 à 5 jours");
   return `<span class="avail-badge avail-badge--${avail}">${label}</span>`;
 }
 
@@ -35,40 +41,163 @@ let products = [];
 let currentFilter = "tout";
 let selectedSize = null;
 let modalQty = 1;
+let currentModalId = null;
 
 /* ---------------- CATALOGUE (grille complète sur boutique.html, aperçu sur index.html) ---------------- */
 function productCardHtml(p) {
+  const cmd = p.availability === "commande";
+  const nm = pTr(p).name;
   return `
     <div class="card" onclick="openProduct(${p.id})">
       <div class="card-media" style="--tone1:${p.tones[0]};--tone2:${p.tones[1]}">
         <span class="card-tag">${labelFor(p.cat)}</span>
-        ${p.img ? `<img src="${p.img}" alt="${p.name}" class="media-img">` : iconSVG}
+        ${p.img ? `<img src="${p.img}" alt="${nm}" class="media-img" loading="lazy">` : iconSVG}
+        <button type="button" class="card-quick" aria-label="${t("Ajouter")} ${nm} ${t("au panier")}" onclick="event.stopPropagation(); quickAdd(${p.id})"><span>${t("Ajouter")}</span><b>+</b></button>
       </div>
       <div class="card-body">
-        <div class="card-cat">${labelFor(p.cat).toUpperCase()}</div>
-        <div class="card-name">${p.name}</div>
-        ${availBadgeHtml(p)}
-        <div class="card-foot">
-          <div class="card-price">${p.price} €</div>
-          <button class="card-add" onclick="event.stopPropagation(); quickAdd(${p.id})">Ajouter</button>
-        </div>
+        <div class="card-line"><div class="card-name">${nm}</div><div class="card-price">${p.price} €</div></div>
+        <div class="card-state ${cmd ? "is-cmd" : ""}"><i></i>${cmd ? t("Sur commande") : t("En stock")}</div>
       </div>
     </div>`;
+}
+
+let sortMode = "new";
+let stockOnly = false;
+
+function visibleProducts() {
+  let list = currentFilter === "tout" ? products.slice() : products.filter(p => p.cat === currentFilter);
+  if (stockOnly) list = list.filter(p => p.availability !== "commande");
+  if (sortMode === "new") list.reverse();
+  else list.sort((a, b) => sortMode === "asc" ? a.price - b.price : b.price - a.price);
+  return list;
 }
 
 function renderGrid() {
   const grid = document.getElementById("grid");
   if (!grid) return;
-  const list = currentFilter === "tout" ? products : products.filter(p => p.cat === currentFilter);
-  grid.innerHTML = list.map(productCardHtml).join("");
+  const list = visibleProducts();
+  grid.classList.toggle("few", list.length < 6);
+  grid.innerHTML = list.length
+    ? list.map(productCardHtml).join("")
+    : `<div class="grid-empty"><p>${t("Aucune pièce ne correspond à ces filtres.")}</p><button type="button" class="btn btn-outline" onclick="resetShopFilters()">${t("Tout afficher")}</button></div>`;
+  const count = document.getElementById("shopCount");
+  if (count) count.textContent = list.length + " " + t(list.length > 1 ? "pièces" : "pièce");
 }
 
+function resetShopFilters() {
+  currentFilter = "tout"; stockOnly = false; sortMode = "new";
+  const so = document.getElementById("stockOnly"), ss = document.getElementById("sortSel");
+  if (so) so.checked = false; if (ss) ss.value = "new";
+  document.querySelectorAll(".cat-pill").forEach(b => b.classList.toggle("active", b.dataset.cat === "tout"));
+  renderGrid();
+}
+
+function updatePillCounts() {
+  document.querySelectorAll(".cat-pill").forEach(b => {
+    if (b.querySelector("small")) return;
+    const n = b.dataset.cat === "tout" ? products.length : products.filter(p => p.cat === b.dataset.cat).length;
+    b.insertAdjacentHTML("beforeend", ` <small>${n}</small>`);
+  });
+}
+
+/* Rangée horizontale façon Apple : cartes qui défilent avec accroche magnétique */
+function railCardHtml(p, i, all) {
+  const n = String(i + 1).padStart(2, "0") + " / " + String(all.length).padStart(2, "0");
+  const cmd = p.availability === "commande";
+  const nm = pTr(p).name;
+  return `
+    <article class="rail-card" onclick="railOpen(${p.id})" style="--tone1:${p.tones[0]};--tone2:${p.tones[1]}">
+      <img src="${p.img}" alt="${nm}" class="rail-img" loading="lazy" draggable="false">
+      <div class="rail-top">
+        <div class="rail-meta"><span class="rail-chip">${labelFor(p.cat)}</span><span class="rail-num">${n}</span></div>
+        <h3>${nm}</h3>
+        <div class="rail-price">${p.price} €</div>
+      </div>
+      <div class="rail-bottom">
+        <span class="rail-state ${cmd ? "is-cmd" : ""}"><i></i>${cmd ? t("Sur commande") : t("En stock")}</span>
+        <button type="button" class="rail-plus" aria-label="${t("Ajouter")} ${nm} ${t("au panier")}" onclick="event.stopPropagation(); quickAdd(${p.id})"><span>${t("Ajouter")}</span><b>+</b></button>
+      </div>
+    </article>`;
+}
+let railDragged = false;
+function railOpen(id) { if (!railDragged) openProduct(id); }
+
+function railUpdate() {
+  const rail = document.getElementById("featuredGrid");
+  if (!rail || !rail.clientWidth) return; // page masquée : on recalcule dès qu'elle s'affiche
+  const mid = rail.getBoundingClientRect().left + rail.clientWidth / 2;
+  rail.querySelectorAll(".rail-card").forEach(c => {
+    const r = c.getBoundingClientRect();
+    const d = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / (rail.clientWidth * 0.7));
+    c.style.setProperty("--k", (1 - d).toFixed(3));
+  });
+  const max = rail.scrollWidth - rail.clientWidth;
+  const bar = document.getElementById("railBar");
+  if (bar) bar.style.width = (max > 0 ? 18 + 82 * (rail.scrollLeft / max) : 100) + "%";
+  const prev = document.getElementById("railPrev"), next = document.getElementById("railNext");
+  if (prev) prev.disabled = rail.scrollLeft < 4;
+  if (next) next.disabled = rail.scrollLeft > max - 4;
+}
+
+function initRail() {
+  const rail = document.getElementById("featuredGrid");
+  if (!rail || rail.dataset.init) return;
+  rail.dataset.init = "1";
+  const step = () => (rail.querySelector(".rail-card")?.offsetWidth || 340) + 20;
+  document.getElementById("railPrev").onclick = () => rail.scrollBy({ left: -step(), behavior: "smooth" });
+  document.getElementById("railNext").onclick = () => rail.scrollBy({ left: step(), behavior: "smooth" });
+  let ticking = false;
+  rail.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { railUpdate(); ticking = false; }); }
+  }, { passive: true });
+  addEventListener("resize", railUpdate);
+  if ("ResizeObserver" in window) new ResizeObserver(railUpdate).observe(rail);
+  rail.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); rail.scrollBy({ left: step(), behavior: "smooth" }); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); rail.scrollBy({ left: -step(), behavior: "smooth" }); }
+  });
+  // glisser à la souris (le tactile défile déjà nativement)
+  let down = false, sx = 0, sl = 0;
+  rail.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse") return;
+    down = true; railDragged = false; sx = e.clientX; sl = rail.scrollLeft;
+  });
+  addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 6) { railDragged = true; rail.classList.add("dragging"); }
+    if (railDragged) rail.scrollLeft = sl - dx;
+  });
+  addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false; rail.classList.remove("dragging");
+    setTimeout(() => { railDragged = false; }, 0);
+  });
+  railUpdate();
+}
+
+/* Apparition au défilement + léger effet de profondeur sur les photos */
 /* Aperçu de quelques pièces (page d'accueil) : les 4 dernières ajoutées au catalogue */
+/* Sélection variée : une pièce de chaque catégorie à tour de rôle, les plus récentes d'abord */
+function pickFeatured(max) {
+  const groups = new Map();
+  products.slice().reverse().filter(p => p.img).forEach(p => {
+    if (!groups.has(p.cat)) groups.set(p.cat, []);
+    groups.get(p.cat).push(p);
+  });
+  const queues = [...groups.values()], out = [];
+  while (out.length < max && queues.some(q => q.length)) {
+    queues.forEach(q => { if (q.length && out.length < max) out.push(q.shift()); });
+  }
+  return out;
+}
+
 function renderFeatured() {
   const el = document.getElementById("featuredGrid");
   if (!el) return;
-  const list = products.slice(-4).reverse();
-  el.innerHTML = list.map(productCardHtml).join("");
+  const l = pickFeatured(8);
+  el.innerHTML = l.map((p, i) => railCardHtml(p, i, l)).join("");
+  initRail(); railUpdate();
 }
 
 function initCatalog() {
@@ -79,9 +208,9 @@ function initCatalog() {
 
   fetch("products.json")
     .then(r => r.json())
-    .then(data => { products = data; renderGrid(); renderFeatured(); })
+    .then(data => { products = data; updatePillCounts(); renderGrid(); renderFeatured(); })
     .catch(() => {
-      const msg = '<p style="padding:40px;color:#8a8a80">Impossible de charger le catalogue pour le moment.</p>';
+      const msg = '<p style="padding:40px;color:#8a8a80">' + t('Impossible de charger le catalogue pour le moment.') + '</p>';
       if (grid) grid.innerHTML = msg;
       if (featured) featured.innerHTML = msg;
     });
@@ -96,30 +225,76 @@ function initCatalog() {
       renderGrid();
     });
   }
+  const sortSel = document.getElementById("sortSel"), stockBox = document.getElementById("stockOnly");
+  if (sortSel) sortSel.addEventListener("change", () => { sortMode = sortSel.value; renderGrid(); });
+  if (stockBox) stockBox.addEventListener("change", () => { stockOnly = stockBox.checked; renderGrid(); });
 }
 
 /* ---------------- MODAL PRODUIT ---------------- */
+/* Galerie : p.imgs (liste) sinon p.img. Plusieurs photos = carrousel à faire glisser. */
+function galleryHtml(p) {
+  const imgs = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []);
+  if (!imgs.length) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.6 1.6 3.6 2 4.8.8s.4-3.6-1.2-3.6-2.4 2.4-.8 4"/></svg>';
+  const many = imgs.length > 1;
+  return `<div class="gal">
+    <div class="gal-track" id="galTrack" ${many ? 'onscroll="galUpdate()"' : ''}>
+      ${imgs.map((src, i) => `<div class="gal-slide"><img src="${src}" alt="${pTr(p).name}${many ? ' – ' + t("photo") + ' ' + (i + 1) : ''}" class="media-img" ${i ? 'loading="lazy"' : ''}></div>`).join("")}
+    </div>
+    ${many ? `
+    <button class="gal-arrow prev" onclick="galGo(-1)" aria-label="${t("Photo précédente")}">‹</button>
+    <button class="gal-arrow next" onclick="galGo(1)" aria-label="${t("Photo suivante")}">›</button>
+    <div class="gal-dots" id="galDots">${imgs.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join("")}</div>` : ''}
+  </div>`;
+}
+function galGo(d) {
+  const t = document.getElementById("galTrack");
+  if (t) t.scrollBy({ left: d * t.clientWidth, behavior: "smooth" });
+}
+function galUpdate() {
+  const t = document.getElementById("galTrack");
+  if (!t) return;
+  const i = Math.round(t.scrollLeft / t.clientWidth);
+  document.querySelectorAll("#galDots span").forEach((d, k) => d.classList.toggle("on", k === i));
+}
+
 function openProduct(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
   selectedSize = p.sizes[0];
   modalQty = 1;
+  currentModalId = id;
+  const tr = pTr(p);
   document.getElementById("modalContent").innerHTML = `
-    <div class="modal-media" style="--tone1:${p.tones[0]};--tone2:${p.tones[1]}">
-      ${p.img ? `<img src="${p.img}" alt="${p.name}" class="media-img">` : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.6 1.6 3.6 2 4.8.8s.4-3.6-1.2-3.6-2.4 2.4-.8 4"/></svg>'}
-    </div>
-    <div class="modal-body">
-      <button class="btn modal-close" onclick="closeAll()" style="padding:4px">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <div class="modal-topbar">
+      <button class="modal-back" onclick="closeAll()" aria-label="${t("Retour à la boutique")}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        ${t("Retour")}
       </button>
-      <div class="modal-cat">${labelFor(p.cat).toUpperCase()}</div>
-      <div class="modal-name">${p.name}</div>
-      <div class="modal-price">${p.price} €</div>
-      <div class="modal-avail">${availBadgeHtml(p)}</div>
-      <p class="modal-desc">${p.desc}</p>
-      <div class="opt-label">Taille</div>
-      <div class="sizes" id="sizeRow">
-        ${p.sizes.map(s => `<button class="size-btn ${s === selectedSize ? 'active' : ''}" data-size="${s}">${s}</button>`).join("")}
+      <button class="modal-x" onclick="closeAll()" aria-label="${t("Fermer")}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-scroll">
+      <div class="modal-media" style="--tone1:${p.tones[0]};--tone2:${p.tones[1]}">
+        ${galleryHtml(p)}
+      </div>
+      <div class="modal-body">
+        <div class="modal-cat">${labelFor(p.cat).toUpperCase()}</div>
+        <div class="modal-name">${tr.name}</div>
+        <div class="modal-price">${p.price} €</div>
+        <div class="modal-avail">${availBadgeHtml(p)}</div>
+        <p class="modal-desc">${tr.desc}</p>
+      </div>
+    </div>
+    <div class="modal-buy">
+      <div class="modal-buy-row">
+        <div class="modal-buy-sizes">
+          <span class="opt-label">${t("Taille")}</span>
+          <div class="sizes" id="sizeRow">
+            ${p.sizes.map(s => `<button class="size-btn ${s === selectedSize ? 'active' : ''}" data-size="${s}">${sizeLabel(s)}</button>`).join("")}
+          </div>
+        </div>
+        <div class="modal-buy-price">${p.price} €</div>
       </div>
       <div class="modal-actions">
         <div class="qty">
@@ -127,7 +302,7 @@ function openProduct(id) {
           <span id="modalQtyLabel">1</span>
           <button onclick="changeModalQty(1)">+</button>
         </div>
-        <button class="btn btn-primary" style="flex:1" onclick="addToCart(${p.id})">Ajouter au panier</button>
+        <button class="btn btn-primary" style="flex:1" onclick="addToCart(${p.id})">${t("Ajouter au panier")}</button>
       </div>
     </div>
   `;
@@ -139,6 +314,16 @@ function openProduct(id) {
     b.classList.add("active");
   });
   document.getElementById("modalOverlay")?.classList.add("show");
+  const g = document.getElementById("gallery");
+  if (g) g.addEventListener("scroll", () => {
+    const i = Math.round(g.scrollLeft / g.clientWidth);
+    document.querySelectorAll("#gDots span").forEach((d, k) => d.classList.toggle("on", k === i));
+    document.getElementById("gCount").textContent = (i + 1) + " / " + g.children.length;
+  }, { passive: true });
+}
+function galleryGo(d) {
+  const g = document.getElementById("gallery");
+  if (g) g.scrollBy({ left: d * g.clientWidth, behavior: "smooth" });
 }
 function changeModalQty(delta) {
   modalQty = Math.max(1, modalQty + delta);
@@ -190,36 +375,58 @@ function renderDrawer() {
   const footEl = document.getElementById("drawerFoot");
   if (!itemsEl || !footEl) return;
   if (cart.length === 0) {
-    itemsEl.innerHTML = `<div class="drawer-empty">Ton panier est encore vide.<br>Va choisir une pièce faite pour toi ♥</div>`;
+    itemsEl.innerHTML = `<div class="drawer-empty">${t("Ton panier est encore vide.")}<br>${t("Va choisir une pièce faite pour toi")} ♥</div>`;
     footEl.innerHTML = "";
     return;
   }
   itemsEl.innerHTML = cart.map((c, i) => `
     <div class="drawer-item">
-      <div class="di-media" style="--tone1:${c.tones[0]};--tone2:${c.tones[1]}">${c.img ? `<img src="${c.img}" alt="${c.name}" class="media-img">` : iconSVG}</div>
+      <div class="di-media" style="--tone1:${c.tones[0]};--tone2:${c.tones[1]}">${c.img ? `<img src="${c.img}" alt="${pTr(c).name}" class="media-img">` : iconSVG}</div>
       <div class="di-info">
-        <div class="di-name">${c.name}</div>
-        <div class="di-meta">Taille ${c.size}</div>
+        <div class="di-name">${pTr(c).name}</div>
+        <div class="di-meta">${t("Taille")} ${sizeLabel(c.size)}</div>
         <div class="di-row">
           <div class="qty">
             <button onclick="changeQty(${i},-1)">−</button>
             <span>${c.qty}</span>
             <button onclick="changeQty(${i},1)">+</button>
           </div>
-          <button class="di-remove" onclick="removeItem(${i})">retirer</button>
+          <button class="di-remove" onclick="removeItem(${i})">${t("retirer")}</button>
         </div>
       </div>
     </div>
   `).join("");
   const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
   footEl.innerHTML = `
-    <div class="subtotal-row"><span>Sous-total</span><strong>${subtotal} €</strong></div>
-    <button class="btn btn-primary" onclick="checkout()">Passer commande</button>
-    <div class="drawer-note">Livraison et taxes calculées à l'étape suivante</div>
+    <div class="subtotal-row"><span>${t("Sous-total")}</span><strong>${subtotal} €</strong></div>
+    <button class="btn btn-primary btn-wa" onclick="checkout()">${t("Commander sur WhatsApp")}</button>
+    <div class="drawer-note">${t("Livraison et paiement confirmés sur WhatsApp")}</div>
   `;
 }
+/* Commande : ouvre WhatsApp avec le message déjà écrit (articles, tailles, quantités, total).
+   Le client n'a plus qu'à appuyer sur « Envoyer ». */
+function waMessage() {
+  const eur = (n) => fmtEur(n);
+  const lines = cart.map(c => `• ${pTr(c).name} (${t("Taille")} ${sizeLabel(c.size)}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  return [
+    t("Bonjour Croscha Crochet 👋 Je souhaite passer commande :"), "",
+    ...lines, "",
+    t("Sous-total :") + " " + eur(total),
+    t("Livraison : à confirmer avec toi"), "",
+    t("Mon prénom :") + " ",
+    t("Mon adresse de livraison :") + " ",
+  ].join("\n");
+}
 function checkout() {
-  showToast("Étape suivante : connecter un module de paiement (Stripe, PayPal…)");
+  if (!cart.length) return;
+  const num = WHATSAPP_NUMBER.replace(/\D/g, "");
+  if (!num) {
+    // Pas encore de numéro WhatsApp : la commande part par e-mail pour ne rien perdre.
+    window.location.href = "mailto:crochet.croscha@gmail.com?subject=" + encodeURIComponent("Commande Croscha Crochet") + "&body=" + encodeURIComponent(waMessage());
+    return;
+  }
+  window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(waMessage()), "_blank", "noopener");
 }
 
 /* ---------------- UI HELPERS (disponibles sur toutes les pages) ---------------- */
@@ -246,25 +453,25 @@ function showToast(msg) {
 /* Notification enrichie affichée en bas de l'écran quand un produit est ajouté au panier,
    avec sa photo — pour que ce soit visible et que le client ne l'oublie pas. */
 function showCartToast(product, size, qty) {
-  const t = document.getElementById("toast");
-  if (!t) return;
-  const safeName = escapeHtmlToast(product.name);
+  const box = document.getElementById("toast");
+  if (!box) return;
+  const safeName = escapeHtmlToast(pTr(product).name);
   const media = product.img
     ? `<img src="${product.img}" alt="${safeName}" class="cart-toast-img">`
     : `<div class="cart-toast-img cart-toast-img--empty">${iconSVG}</div>`;
-  t.innerHTML = `
+  box.innerHTML = `
     ${media}
     <div class="cart-toast-info">
-      <strong>Ajouté au panier ✓</strong>
-      <span>${safeName} · Taille ${size}${qty > 1 ? ` · x${qty}` : ""}</span>
+      <strong>${t("Ajouté au panier ✓")}</strong>
+      <span>${safeName} · ${t("Taille")} ${sizeLabel(size)}${qty > 1 ? ` · x${qty}` : ""}</span>
     </div>
-    <button type="button" class="cart-toast-btn" onclick="openCart()">Voir le panier</button>
+    <button type="button" class="cart-toast-btn" onclick="openCart()">${t("Voir le panier")}</button>
   `;
-  t.classList.add("show", "cart-toast");
+  box.classList.add("show", "cart-toast");
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => {
-    t.classList.remove("show");
-    setTimeout(() => t.classList.remove("cart-toast"), 300);
+    box.classList.remove("show");
+    setTimeout(() => box.classList.remove("cart-toast"), 300);
   }, 4500);
 }
 function escapeHtmlToast(str) {
@@ -272,6 +479,30 @@ function escapeHtmlToast(str) {
   d.textContent = str;
   return d.innerHTML;
 }
+
+/* Inscription newsletter (page contact) */
+function newsletterSubmit(form) {
+  const m = form.querySelector("input").value;
+  window.location.href = "mailto:crochet.croscha@gmail.com?subject=" + encodeURIComponent(t("Inscription à la newsletter")) +
+    "&body=" + encodeURIComponent(t("Bonjour, je souhaite recevoir les nouveautés Croscha Crochet à cette adresse :") + " " + m);
+  showToast(t("Ton application mail s’ouvre : envoie le message pour confirmer ton inscription ♥"));
+  form.reset();
+}
+
+/* Changement de langue : on redessine tout ce qui est généré par JavaScript */
+(window.langHooks = window.langHooks || []).push(() => {
+  if (products.length) {
+    renderGrid(); renderFeatured();
+    const so = document.getElementById("stockOnly");
+  }
+  if (document.getElementById("modalOverlay")?.classList.contains("show") && currentModalId != null) {
+    const keep = selectedSize, q = modalQty;
+    openProduct(currentModalId); selectedSize = keep; modalQty = q;
+    document.querySelectorAll(".size-btn").forEach(x => x.classList.toggle("active", x.dataset.size === keep));
+    const ql = document.getElementById("modalQtyLabel"); if (ql) ql.textContent = q;
+  }
+  renderDrawer();
+});
 
 /* ---------------- INIT commun à toutes les pages ---------------- */
 document.addEventListener("DOMContentLoaded", () => {

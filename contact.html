@@ -36,7 +36,6 @@
 <!-- ============ EN-TÊTE DE PAGE ============ -->
 <section class="page-hero">
   <div class="wrap">
-    <div class="eyebrow">On échange ?</div>
     <h1>Contact</h1>
     <p>Une question sur une pièce, une commande, une collaboration ? Écris-nous.</p>
   </div>
@@ -49,10 +48,11 @@
       <h2>Restez au fil</h2>
       <p>Les nouvelles pièces partent vite — sois prévenue avant tout le monde.</p>
     </div>
-    <form onsubmit="event.preventDefault(); showToast('Merci, tu es inscrite ♥'); this.reset();">
+    <form onsubmit="event.preventDefault(); newsletterSubmit(this);">
       <input type="email" placeholder="ton-email@exemple.com" required>
       <button type="submit">S'inscrire →</button>
     </form>
+    <p class="newsletter-note">En t'inscrivant, tu acceptes de recevoir nos nouveautés par e-mail. Tu peux te désinscrire à tout moment. Voir notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
 
     <div class="contact-info">
       <div class="contact-info-item">
@@ -93,11 +93,14 @@
           <h4>Infos</h4>
           <a href="histoire.html">Notre histoire</a>
           <a href="contact.html">Contact</a>
+          <a href="mentions.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="cgv.html">Conditions de vente</a>
         </div>
         <div class="foot-col">
           <h4>Suivre</h4>
           <a href="https://www.instagram.com/croscha_crochet/" target="_blank" rel="noopener">Instagram</a>
-          <a href="#">TikTok</a>
+          <a href="https://www.tiktok.com/@croscha6" target="_blank" rel="noopener">TikTok</a>
         </div>
       </div>
     </div>
@@ -123,6 +126,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

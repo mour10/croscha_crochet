@@ -70,24 +70,6 @@
     "availability": "stock"
   },
   {
-    "id": 15,
-    "cat": "haut",
-    "name": "Bralette Fleur Rose",
-    "price": 29,
-    "tones": [
-      "#EAD9CE",
-      "#D89AA0"
-    ],
-    "img": "images/product-06.jpg",
-    "desc": "Bralette crochetée en granny square rose et écru, ornée d'une fleur au centre. Fermeture liens dans le dos.",
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "availability": "stock"
-  },
-  {
     "id": 16,
     "cat": "bikini",
     "name": "Ensemble Terra",
@@ -192,42 +174,6 @@
     "desc": "Sac tote en filet crocheté écru, anses renforcées et étiquette signature cousue main.",
     "sizes": [
       "Unique"
-    ],
-    "availability": "stock"
-  },
-  {
-    "id": 22,
-    "cat": "haut",
-    "name": "Haut Coquillage Rosé",
-    "price": 32,
-    "tones": [
-      "#E8CFC2",
-      "#C97A83"
-    ],
-    "img": "images/product-13.jpg",
-    "desc": "Haut licou dégradé rose et écru, bordure festonnée et fleur crochetée au centre, liens à nouer.",
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "availability": "stock"
-  },
-  {
-    "id": 23,
-    "cat": "haut",
-    "name": "Haut Triangle Fleur Écru",
-    "price": 32,
-    "tones": [
-      "#F0E9DC",
-      "#D9A6AE"
-    ],
-    "img": "images/product-14.jpg",
-    "desc": "Haut triangle en crochet ajouré écru et rose, fleur appliquée au centre, liens dans le cou et le dos.",
-    "sizes": [
-      "XS",
-      "S",
-      "M"
     ],
     "availability": "stock"
   },
@@ -379,43 +325,6 @@
     "availability": "stock"
   },
   {
-    "id": 34,
-    "cat": "haut",
-    "name": "Crop Top Granny Cacao",
-    "price": 45,
-    "tones": [
-      "#4A3324",
-      "#EFE8D8"
-    ],
-    "img": "images/product-25.jpg",
-    "desc": "Crop top licou en granny square marron et écru, liens à nouer dans le cou et le dos.",
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "availability": "stock"
-  },
-  {
-    "id": 36,
-    "cat": "robe",
-    "name": "Robe Bonbon Chaînette",
-    "price": 78,
-    "tones": [
-      "#D94F7A",
-      "#E888A6"
-    ],
-    "img": "images/product-27.jpg",
-    "desc": "Robe courte crochetée rose bonbon, cut-out chaînette dorée à la taille, ourlet resserré à liens.",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
-    ],
-    "availability": "commande"
-  },
-  {
     "id": 37,
     "cat": "short",
     "name": "Short Kaki Liseré Orange",
@@ -485,25 +394,6 @@
       "XS",
       "S",
       "M"
-    ],
-    "availability": "stock"
-  },
-  {
-    "id": 41,
-    "cat": "jupe",
-    "name": "Jupe Terracotta Mouchetée",
-    "price": 55,
-    "tones": [
-      "#B5663F",
-      "#EFE6D3"
-    ],
-    "img": "images/product-32.jpg",
-    "desc": "Jupe courte crochetée à rayures terracotta et écru mouchetées, taille et ourlet festonnés bleu roi, lien à nouer.",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
     ],
     "availability": "stock"
   },
@@ -614,24 +504,6 @@
     "availability": "stock"
   },
   {
-    "id": 54,
-    "cat": "bikini",
-    "name": "Bikini Fleurs Tropicales Vert",
-    "price": 85,
-    "tones": [
-      "#2E7D4F",
-      "#EFE6D3"
-    ],
-    "img": "images/product-45.jpg",
-    "desc": "Bikini crocheté triangle à fleurs roses et orange sur fond écru, liseré vert, paréo assorti en granny square à fleurs.",
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "availability": "commande"
-  },
-  {
     "id": 55,
     "cat": "bikini",
     "name": "Bikini Cœur Fuchsia Ciel",
@@ -642,24 +514,6 @@
     ],
     "img": "images/product-46.jpg",
     "desc": "Bikini crocheté triangle fuchsia à motif cœur bleu ciel, paréo assorti à volants fuchsia et bleu ciel.",
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "availability": "commande"
-  },
-  {
-    "id": 56,
-    "cat": "bikini",
-    "name": "Bikini Fleurs Soleil Fuchsia",
-    "price": 85,
-    "tones": [
-      "#C4126B",
-      "#E8893C"
-    ],
-    "img": "images/product-47.jpg",
-    "desc": "Bikini crocheté triangle fuchsia à fleurs orange et écru, paréo assorti en granny square à fleurs et bordure festonnée.",
     "sizes": [
       "XS",
       "S",
@@ -684,16 +538,68 @@
     "availability": "stock"
   },
   {
-    "id": 58,
-    "cat": "jupe",
-    "name": "Jupe Portefeuille Fleurs Chocolat",
-    "price": 55,
+    "id": 60,
+    "cat": "bonnet",
+    "name": "Bonnet Oreilles Vert Forêt",
+    "price": 34,
     "tones": [
-      "#5C3A24",
-      "#EFE6D3"
+      "#1F4A32",
+      "#F1EBDD"
     ],
-    "img": "images/product-49.jpg",
-    "desc": "Jupe portefeuille crochetée en granny square, fleurs orange et écru sur fond chocolat, ourlet festonné, lien à nouer.",
+    "img": "images/product-51.jpg",
+    "desc": "Bonnet crocheté en laine duveteuse à rayures vert forêt et crème, avec deux petites oreilles. Bord roulé, coupe unisexe.",
+    "sizes": [
+      "Unique"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 61,
+    "cat": "bonnet",
+    "name": "Bonnet Oreilles Soleil",
+    "price": 34,
+    "tones": [
+      "#E8C21B",
+      "#C9791E"
+    ],
+    "img": "images/product-52.jpg",
+    "desc": "Bonnet crocheté en laine duveteuse à rayures jaune citron et ocre, avec deux petites oreilles. Bord roulé, coupe unisexe.",
+    "sizes": [
+      "Unique"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 63,
+    "cat": "bonnet",
+    "name": "Bonnet Côtelé Noir",
+    "price": 32,
+    "tones": [
+      "#1C1C1E",
+      "#2B2B2D"
+    ],
+    "img": "images/product-54.jpg",
+    "desc": "Bonnet crocheté en laine douce et duveteuse, point côtelé noir. Bord légèrement roulé, coupe unisexe.",
+    "sizes": [
+      "Unique"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 65,
+    "cat": "robe",
+    "name": "Robe Bustier Volants Noire",
+    "price": 100,
+    "tones": [
+      "#1E1E1E",
+      "#3A3329"
+    ],
+    "img": "images/product-56.jpg",
+    "imgs": [
+      "images/product-56.jpg",
+      "images/product-57.jpg"
+    ],
+    "desc": "Robe bustier crochetée à la main en fil noir, taille marquée par un volant peplum et ourlet à volants. Laçage dans le dos pour ajuster au corps.",
     "sizes": [
       "XS",
       "S",
@@ -703,21 +609,266 @@
     "availability": "stock"
   },
   {
-    "id": 59,
-    "cat": "ensemble",
-    "name": "Ensemble Feuilles Olive",
-    "price": 72,
+    "id": 66,
+    "cat": "jupe",
+    "name": "Jupe Crayon Rayée Rouge & Bleu",
+    "price": 55,
     "tones": [
-      "#4A5A2E",
-      "#EFE6D3"
+      "#C8334F",
+      "#2A4FC4"
     ],
-    "img": "images/product-50.jpg",
-    "desc": "Ensemble bandeau et short taille haute crochetés écru à motif feuilles vert olive, liens à nouer assortis.",
+    "img": "images/product-58.jpg",
+    "imgs": [
+      "images/product-58.jpg",
+      "images/product-59.jpg"
+    ],
+    "desc": "Jupe crayon crochetée à la main, larges rayures blanches et framboise, taille soulignée de petits points bleus et ourlet bleu festonné. Cordon bleu pour l'accessoiriser.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 67,
+    "cat": "ensemble",
+    "name": "Ensemble Suriname Volants",
+    "price": 125,
+    "tones": [
+      "#1E7A3A",
+      "#D8262F"
+    ],
+    "img": "images/product-60.jpg",
+    "desc": "Ensemble deux pièces crocheté à la main : haut dos nu à nouer avec petite fleur jaune et pantalon évasé à volants sur les côtés. Rayures vert, blanc et rouge.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 68,
+    "cat": "bonnet",
+    "name": "Bonnet Mohair Violet",
+    "price": 35,
+    "tones": [
+      "#6A1B8A",
+      "#F5F0F7"
+    ],
+    "img": "images/product-61.jpg",
+    "imgs": [
+      "images/product-61.jpg",
+      "images/product-62.jpg"
+    ],
+    "desc": "Bonnet crocheté en mohair duveteux, violet intense avec grand motif blanc. Bord roulé, coupe unisexe, à porter seul ou en duo.",
+    "sizes": [
+      "Unique"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 69,
+    "cat": "bonnet",
+    "name": "Bonnet Rayures Pastel",
+    "price": 40,
+    "tones": [
+      "#E9C9B6",
+      "#C97B3A"
+    ],
+    "img": "images/product-63.jpg",
+    "desc": "Bonnet ample crocheté à la main, rayures pastel rose, bleu ciel, jaune et caramel sur fond crème. Coupe slouchy, unisexe.",
+    "sizes": [
+      "Unique"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 71,
+    "cat": "bikini",
+    "name": "Bikini Rayé Framboise",
+    "price": 60,
+    "tones": [
+      "#D81B60",
+      "#F8C8D8"
+    ],
+    "img": "images/product-65.jpg",
+    "desc": "Ensemble bikini crocheté à la main : haut triangle à nouer et jupe courte ajourée, larges rayures framboise et rose pâle. Lacet sur le côté de la jupe.",
     "sizes": [
       "XS",
       "S",
       "M"
     ],
-    "availability": "commande"
+    "availability": "stock"
+  },
+  {
+    "id": 73,
+    "cat": "ensemble",
+    "name": "Ensemble Chocolat Rayé Rose",
+    "price": 80,
+    "tones": [
+      "#5A3A2E",
+      "#EFA3C8"
+    ],
+    "img": "images/product-67.jpg",
+    "desc": "Ensemble deux pièces crocheté à la main en maille épaisse : bandeau et jupe courte chocolat à rayures rose bonbon, finis de longs cordons à nouer.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 74,
+    "cat": "robe",
+    "name": "Robe Dos Nu Rose Chaînettes",
+    "price": 80,
+    "tones": [
+      "#E86FA3",
+      "#F4B6D0"
+    ],
+    "img": "images/product-68.jpg",
+    "desc": "Robe courte crochetée à la main en fil rose, col halter dos nu, découpe devant ornée de fines chaînettes dorées. Maille ajourée près du corps.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 75,
+    "cat": "ensemble",
+    "name": "Ensemble Olive Citron",
+    "price": 80,
+    "tones": [
+      "#5C6B1F",
+      "#E8C21B"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main : haut halter à nouer devant et cycliste long, vert olive souligné de jaune citron, avec cordons sur les côtés.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-69.jpg",
+    "availability": "stock"
+  },
+  {
+    "id": 76,
+    "cat": "robe",
+    "name": "Robe Lilas Volants",
+    "price": 75,
+    "tones": [
+      "#8A6BC2",
+      "#E8A0B8"
+    ],
+    "desc": "Robe courte crochetée à la main, lilas à larges bretelles roses et double volant rose et lilas à l'ourlet. Coupe ajustée.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "img": "images/product-70.jpg",
+    "availability": "stock"
+  },
+  {
+    "id": 77,
+    "cat": "ensemble",
+    "name": "Ensemble Blanc Portefeuille",
+    "price": 80,
+    "tones": [
+      "#F5F1EA",
+      "#D9D2C5"
+    ],
+    "desc": "Ensemble blanc crocheté à la main : bandeau à brides croisées et jupe portefeuille ajourée avec fente et liens sur le côté.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-71.jpg",
+    "availability": "stock"
+  },
+  {
+    "id": 78,
+    "cat": "short",
+    "name": "Pantalon Large Rayé Caramel",
+    "price": 60,
+    "tones": [
+      "#B8761B",
+      "#3B2418"
+    ],
+    "desc": "Pantalon large crocheté à la main, dégradé de rayures caramel, ocre, crème et chocolat. Taille nouée par un cordon à perles.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "img": "images/product-72.jpg",
+    "availability": "stock"
+  },
+  {
+    "id": 79,
+    "cat": "ensemble",
+    "name": "Ensemble Turquoise Fuchsia",
+    "price": 70,
+    "tones": [
+      "#1796B8",
+      "#C2185B"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main : haut halter ajouré turquoise et jupe courte fuchsia près du corps.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-73.jpg",
+    "availability": "stock"
+  },
+  {
+    "id": 80,
+    "cat": "short",
+    "name": "Short Cycliste Blanc Liseré Rose",
+    "price": 50,
+    "tones": [
+      "#F5F1EA",
+      "#E0357F"
+    ],
+    "img": "images/product-74.jpg",
+    "desc": "Short cycliste crocheté à la main en maille ajourée blanche, liseré rose à la taille et à l'ourlet, longs cordons vert olive sur les côtés.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "availability": "stock"
+  },
+  {
+    "id": 81,
+    "cat": "short",
+    "name": "Short Bleu Liseré Citron",
+    "price": 50,
+    "tones": [
+      "#5B7FD6",
+      "#F2E27A"
+    ],
+    "img": "images/product-75.jpg",
+    "desc": "Short crocheté à la main en maille bleu pervenche, liseré jaune citron festonné à la taille et à l'ourlet, longs cordons fuchsia sur les côtés.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "availability": "stock"
   }
 ]

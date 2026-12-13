@@ -34,31 +34,45 @@
 </header>
 
 <!-- ============ EN-TÊTE DE PAGE ============ -->
-<section class="page-hero">
-  <div class="wrap">
-    <div class="eyebrow">Pièces en édition limitée</div>
-    <h1>La boutique</h1>
-    <p>Une sélection resserrée, pensée pour durer — pas de production de masse, seulement des mailles comptées une à une.</p>
+<section class="shop-head">
+  <div class="wrap shop-head-row">
+    <div>
+      <h1>La boutique</h1>
+      <p>Une sélection resserrée, pensée pour durer. Pas de production de masse, seulement des mailles comptées une à une.</p>
+    </div>
+    <div class="shop-count" id="shopCount" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- ============ CATEGORIES ============ -->
-<section class="cat-strip">
-  <div class="wrap cat-row" id="catRow">
-    <button class="cat-pill active" data-cat="tout">Tout voir</button>
-    <button class="cat-pill" data-cat="haut">Hauts</button>
-    <button class="cat-pill" data-cat="robe">Robes</button>
-    <button class="cat-pill" data-cat="jupe">Jupes</button>
-    <button class="cat-pill" data-cat="bonnet">Bonnets</button>
-    <button class="cat-pill" data-cat="bikini">Bikinis</button>
-    <button class="cat-pill" data-cat="sac">Sacs</button>
-    <button class="cat-pill" data-cat="ensemble">Ensembles</button>
-    <button class="cat-pill" data-cat="short">Shorts</button>
+<!-- ============ FILTRES ============ -->
+<section class="shop-bar">
+  <div class="wrap shop-bar-row">
+    <div class="cat-row" id="catRow" role="group" aria-label="Catégories">
+      <button class="cat-pill active" data-cat="tout">Tout</button>
+      <button class="cat-pill" data-cat="haut">Hauts</button>
+      <button class="cat-pill" data-cat="robe">Robes</button>
+      <button class="cat-pill" data-cat="jupe">Jupes</button>
+      <button class="cat-pill" data-cat="bonnet">Bonnets</button>
+      <button class="cat-pill" data-cat="bikini">Bikinis</button>
+      <button class="cat-pill" data-cat="sac">Sacs</button>
+      <button class="cat-pill" data-cat="ensemble">Ensembles</button>
+      <button class="cat-pill" data-cat="short">Shorts &amp; pantalons</button>
+    </div>
+    <div class="shop-tools">
+      <label class="stock-toggle"><input type="checkbox" id="stockOnly"><span>En stock</span></label>
+      <label class="sort-wrap"><span class="sr-only">Trier par</span>
+        <select id="sortSel">
+          <option value="new">Nouveautés</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </label>
+    </div>
   </div>
 </section>
 
 <!-- ============ CATALOGUE ============ -->
-<section class="section" style="padding-top:24px">
+<section class="shop-grid-section">
   <div class="wrap">
     <div class="grid" id="grid"></div>
   </div>
@@ -86,11 +100,14 @@
           <h4>Infos</h4>
           <a href="histoire.html">Notre histoire</a>
           <a href="contact.html">Contact</a>
+          <a href="mentions.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="cgv.html">Conditions de vente</a>
         </div>
         <div class="foot-col">
           <h4>Suivre</h4>
           <a href="https://www.instagram.com/croscha_crochet/" target="_blank" rel="noopener">Instagram</a>
-          <a href="#">TikTok</a>
+          <a href="https://www.tiktok.com/@croscha6" target="_blank" rel="noopener">TikTok</a>
         </div>
       </div>
     </div>
@@ -116,6 +133,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

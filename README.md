@@ -95,10 +95,40 @@ confiance, pas à un usage grand public. Ne partage jamais ces identifiants en d
 
 ## Ce qu'il reste à faire
 
-- [ ] Brancher un vrai système de paiement (le bouton "Passer commande" est un placeholder — Stripe
-      Payment Links recommandé, pas de backend supplémentaire nécessaire)
+- [x] Paiement **Mollie** codé (voir section ci-dessous) — à tester en mode test avant d'ouvrir les ventes
 - [ ] Modifier un produit existant depuis la console (aujourd'hui : publier / supprimer seulement)
-- [ ] Nom de domaine personnalisé à connecter sur Vercel si besoin
+- [x] Nom de domaine personnalisé : crochetcroscha.com (OVH → Vercel)
+- [ ] **Compléter les pages légales** (`mentions.html`, `confidentialite.html`, `cgv.html`) :
+      les champs surlignés en jaune (classe `todo`) sont à remplacer par les vraies informations
+      (nom, adresse pro, numéro KvK, TVA, paiement, livraison, frais de retour). Rechercher `todo`
+      dans les trois fichiers. Ce sont des modèles : à faire relire avant d'ouvrir les ventes.
+- [ ] S'inscrire à la KvK (Kamer van Koophandel) avant de vendre régulièrement aux Pays-Bas
+- [ ] Newsletter : le formulaire ouvre aujourd'hui un e-mail pré-rempli (aucun stockage). À remplacer
+      par un vrai outil (Mailchimp, Brevo…) plus tard, puis mettre à jour la politique de confidentialité
+- [ ] Polices : encore chargées depuis Google Fonts (mentionné dans la politique de confidentialité).
+      Pour les héberger soi-même : télécharger Cormorant Garamond et Poppins (woff2) dans `fonts/`
+      et remplacer les balises `<link>` Google par des `@font-face` dans `styles.css`
+
+## Paiement (Mollie)
+
+Parcours : panier → `commande.html` (adresse + pays) → `POST /api/checkout` (prix **recalculés côté serveur**
+depuis `products.json`) → page de paiement hébergée Mollie (iDEAL, carte, Apple Pay, PayPal selon ce qui est
+activé dans le tableau de bord Mollie) → retour sur `merci.html`, qui vérifie le statut via `/api/payment-status`.
+
+Variables d'environnement Vercel (Settings → Environment Variables) :
+
+| Variable | Valeur |
+|---|---|
+| `MOLLIE_API_KEY` | clé **test** (`test_…`) pour essayer ; clé **live** (`live_…`) une fois le compte validé |
+| `SITE_URL` | (facultatif) `https://www.crochetcroscha.com` — sinon déduit de la requête |
+
+Après avoir ajouté la variable : Deployments → Redeploy.
+
+À personnaliser : `lib/shipping.js` (pays livrés et frais — **valeurs d'exemple**).
+
+Les détails de chaque commande (articles, tailles, adresse, e-mail) sont visibles dans le tableau de bord Mollie,
+dans les *metadata* du paiement. Il n'y a ni base de données ni envoi d'e-mail automatique propre au site,
+et **le stock n'est pas décompté** : une pièce unique peut techniquement être commandée deux fois.
 
 ## Stack
 
@@ -107,3 +137,23 @@ confiance, pas à un usage grand public. Ne partage jamais ces identifiants en d
   uniquement les modules natifs de Node et l'API REST de GitHub)
 - **Hébergement** : Vercel (déploiement automatique à chaque push sur `main`)
 - **Données** : `products.json`, versionné dans le repo Git — pas de base de données
+
+## Effets au défilement
+
+Classe `.reveal` = apparition douce au scroll (IntersectionObserver dans `main.js`, désactivé si « réduire les animations »). La page d'accueil présente 8 pièces dans une rangée horizontale façon Apple (`railCardHtml`, accroche magnétique, flèches, glisser à la souris), et un bandeau défilant sous le héros (`.marquee`).
+
+## Plusieurs photos pour un produit (carrousel)
+Dans `products.json`, ajoute (en plus de `"img"`) une liste `"imgs"` : `"imgs":["images/bonnet-a.jpg","images/bonnet-b.jpg"]`.
+La fiche produit affiche alors un carrousel (glisser au doigt, flèches sur ordinateur, points). Sans `imgs`, une seule photo s'affiche. Les cartes de la boutique utilisent toujours `img`.
+
+## Langues (FR / EN / NL)
+
+- Le sélecteur de langue (globe, en haut à droite) change tout le site ; le choix est mémorisé (`localStorage`, clé `croscha_lang`). Sans choix, la langue du navigateur est utilisée (FR / EN / NL, sinon français).
+- Les textes du site restent en français dans le HTML ; `i18n.js` contient les traductions (données `S`, `A`, `D` en haut du fichier).
+- Noms et descriptions des produits : `products-i18n.json` (clé = `id` du produit, puis `en` / `nl`). Un produit sans entrée s'affiche en français → pense à ajouter ses traductions quand tu ajoutes un produit.
+
+## Commande par WhatsApp
+
+- Il n'y a plus de paiement sur le site : le bouton « Commander sur WhatsApp » (panier et page `commande.html`) ouvre WhatsApp avec le message déjà écrit (articles, tailles, quantités, total). Le client n'a qu'à appuyer sur « Envoyer ».
+- **Numéro WhatsApp : constante `WHATSAPP_NUMBER` tout en haut de `main.js`** (format international, chiffres seulement, ex. `"31612345678"`). Tant qu'elle est vide, la commande est envoyée par e-mail à crochet.croscha@gmail.com.
+- Les fichiers `api/checkout.js`, `api/payment-status.js` (Mollie) ne sont plus utilisés par le site ; on peut les garder pour plus tard.

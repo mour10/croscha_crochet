@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>Mentions légales — Croscha Crochet</title>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">
+      <a href="index.html"><img src="images/logo.jpg" alt="Croscha Crochet" class="brand-logo"></a>
+    </div>
+    <nav class="links" onclick="if(event.target.tagName==='A'){this.classList.remove('mobile-open'); document.querySelector('.burger').classList.remove('open')}">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="histoire.html" >Notre histoire</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6l-1-3H2"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+        <span id="cartCount" class="cart-count" style="display:none">0</span>
+      </button>
+      <button class="burger" onclick="this.classList.toggle('open'); document.querySelector('nav.links').classList.toggle('mobile-open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EN-TÊTE DE PAGE ============ -->
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Mentions légales</h1>
+    <p>Qui sommes-nous, où nous trouver, qui héberge ce site.</p>
+  </div>
+</section>
+
+<!-- ============ CONTENU ============ -->
+<section class="section legal">
+  <div class="wrap">
+    <div class="legal-body">
+
+<h2>Éditeur du site</h2>
+<ul>
+  <li><strong>Nom commercial :</strong> Croscha Crochet</li>
+  <li><strong>Exploitant :</strong> Sokhna Gueye</li>
+  <li><strong>Forme juridique :</strong> <mark class="todo">[ex. eenmanszaak (entreprise individuelle)]</mark></li>
+  <li><strong>Adresse :</strong> Robert Kochplaats 94, 3068 JD Rotterdam, Pays-Bas</li>
+  <li><strong>E-mail :</strong> <a href="mailto:crochet.croscha@gmail.com">crochet.croscha@gmail.com</a></li>
+  <li><strong>Numéro d'immatriculation KvK (Kamer van Koophandel) :</strong> <mark class="todo">[numéro KvK]</mark></li>
+  <li><strong>Numéro de TVA (BTW-id) :</strong> <mark class="todo">[numéro de TVA, ou « non applicable » si régime KOR]</mark></li>
+</ul>
+
+<h2>Conception du site</h2>
+<p>Site conçu par Mercurial Touch Agency.</p>
+
+<h2>Hébergement</h2>
+<p>Ce site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>.</p>
+
+<h2>Propriété intellectuelle</h2>
+<p>Les textes, photographies, logos et créations présentés sur ce site sont la propriété de Croscha Crochet, sauf mention contraire. Toute reproduction ou réutilisation sans autorisation écrite préalable est interdite. Les modèles sont des pièces faites main : leur forme et leurs motifs ne peuvent pas être copiés pour une production commerciale sans accord.</p>
+
+<h2>Litiges et réclamations</h2>
+<p>Si tu rencontres un problème avec une commande, écris-nous d'abord à <a href="mailto:crochet.croscha@gmail.com">crochet.croscha@gmail.com</a> : nous cherchons toujours une solution à l'amiable. Tu peux aussi demander conseil à ACM ConsuWijzer, le service d'information aux consommateurs aux Pays-Bas (<a href="https://www.consuwijzer.nl" target="_blank" rel="noopener">consuwijzer.nl</a>).</p>
+
+<h2>Droit applicable</h2>
+<p>Le droit néerlandais s'applique à ce site et aux ventes réalisées par son intermédiaire. Si tu es consommateur dans un autre pays de l'Union européenne, les règles impératives de protection des consommateurs de ton pays de résidence restent applicables.</p>
+
+<h2>Protection des données</h2>
+<p>Les informations sur l'usage de tes données personnelles figurent dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <div class="foot-brand">croscha_crochet</div>
+        <p style="margin-top:8px;color:#8a8a80;font-size:0.85rem;max-width:26ch">Handmade with love, depuis chez nous jusque chez vous.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Boutique</h4>
+          <a href="boutique.html">Toute la collection</a>
+          <a href="boutique.html">Nouveautés</a>
+        </div>
+        <div class="foot-col">
+          <h4>Infos</h4>
+          <a href="histoire.html">Notre histoire</a>
+          <a href="contact.html">Contact</a>
+          <a href="mentions.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="cgv.html">Conditions de vente</a>
+        </div>
+        <div class="foot-col">
+          <h4>Suivre</h4>
+          <a href="https://www.instagram.com/croscha_crochet/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@croscha6" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Croscha Crochet — tous droits réservés</span>
+      <span>Conçu par Mercurial Touch Agency</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Mon panier</h3>
+    <button class="drawer-close" onclick="closeAll()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

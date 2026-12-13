@@ -34,41 +34,47 @@
 </header>
 
 <!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Pièces en édition limitée</div>
-      <h1 class="hero-title">Le crochet,<br><em>façonné</em> à la main</h1>
-      <p class="lead">Hauts, robes, jupes, bonnets et bikinis tissés maille après maille. Chaque pièce Croscha Crochet est unique, comme celle qui la porte.</p>
+<section class="hero2">
+  <div class="wrap hero2-grid">
+    <div class="hero2-text">
+      <h1>Le crochet, façonné à la main.</h1>
+      <p class="lead">Hauts, robes, jupes, bonnets et bikinis tissés maille après maille à Rotterdam. Chaque pièce est unique, comme celle qui la porte.</p>
       <div class="hero-ctas">
         <a href="boutique.html" class="btn btn-primary">Découvrir la boutique</a>
         <a href="histoire.html" class="btn btn-outline">Notre histoire</a>
       </div>
     </div>
-    <div class="hero-art">
-      <div class="ring"></div>
-      <img src="images/logo.jpg" alt="Croscha Crochet — Handmade with love" class="hero-logo-img">
+    <div class="hero2-art" aria-hidden="false">
+      <div class="arch arch-main"><img src="images/product-29.jpg" alt="Ensemble Capitaine Bleu en crochet : haut à col halter et pantalon ajouré bleu, rouge et blanc"></div>
+      <div class="arch arch-small"><img src="images/product-56.jpg" alt="Robe bustier noire à volants en crochet"></div>
+      <img src="images/logo.jpg" alt="Croscha Crochet — Handmade with love" class="seal">
     </div>
-  </div>
-
-  <div class="divider" style="margin-top:70px">
-    <div class="line"></div>
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a5 5 0 0110-1 5 5 0 0110 1c0 6-8 11-8 11z"/></svg>
-    <div class="line"></div>
   </div>
 </section>
 
+<!-- ============ BANDEAU DÉFILANT ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Fait main</span><i>✦</i><span>Pièces uniques</span><i>✦</i><span>Édition limitée</span><i>✦</i><span>Rotterdam</span><i>✦</i>
+    <span>Fait main</span><i>✦</i><span>Pièces uniques</span><i>✦</i><span>Édition limitée</span><i>✦</i><span>Rotterdam</span><i>✦</i>
+  </div>
+</div>
+
 <!-- ============ APERÇU BOUTIQUE ============ -->
-<section class="section" style="padding-top:36px">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Quelques pièces du moment</h2>
-      <p>Un avant-goût de la boutique — tout est fait main, en quantité limitée.</p>
+<section class="section rail-section" style="padding-top:36px">
+  <div class="wrap rail-head">
+    <div>
+      <h2>Les pièces du moment. <em>Faites main, une à une.</em></h2>
     </div>
-    <div class="grid" id="featuredGrid"></div>
-    <div class="hero-ctas" style="justify-content:center;margin-top:40px">
-      <a href="boutique.html" class="btn btn-primary">Voir toute la boutique</a>
+    <div class="rail-nav">
+      <button type="button" class="rail-btn" id="railPrev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="rail-btn" id="railNext" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
+  </div>
+  <div class="rail" id="featuredGrid" tabindex="0" aria-label="Pièces du moment"></div>
+  <div class="rail-progress wrap" aria-hidden="true"><i id="railBar"></i></div>
+  <div class="hero-ctas" style="justify-content:center;margin-top:44px">
+    <a href="boutique.html" class="btn btn-primary">Voir toute la boutique</a>
   </div>
 </section>
 
@@ -116,11 +122,14 @@
           <h4>Infos</h4>
           <a href="histoire.html">Notre histoire</a>
           <a href="contact.html">Contact</a>
+          <a href="mentions.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="cgv.html">Conditions de vente</a>
         </div>
         <div class="foot-col">
           <h4>Suivre</h4>
           <a href="https://www.instagram.com/croscha_crochet/" target="_blank" rel="noopener">Instagram</a>
-          <a href="#">TikTok</a>
+          <a href="https://www.tiktok.com/@croscha6" target="_blank" rel="noopener">TikTok</a>
         </div>
       </div>
     </div>
@@ -146,6 +155,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
