@@ -155,5 +155,5 @@ La fiche produit affiche alors un carrousel (glisser au doigt, flèches sur ordi
 ## Commande par WhatsApp
 
 - Il n'y a plus de paiement sur le site : le bouton « Commander sur WhatsApp » (panier et page `commande.html`) ouvre WhatsApp avec le message déjà écrit (articles, tailles, quantités, total). Le client n'a qu'à appuyer sur « Envoyer ».
-- **Numéro WhatsApp : constante `WHATSAPP_NUMBER` tout en haut de `main.js`** (format international, chiffres seulement, ex. `"31612345678"`). Tant qu'elle est vide, la commande est envoyée par e-mail à crochet.croscha@gmail.com.
+- **Numéro WhatsApp : constante `WHATSAPP_NUMBER` tout en haut de `main.js`** (format international, chiffres seulement, ex. `"31612345678"`). Tant qu'elle est vide, la commande est envoyée par e-mail à contact@crochetcroscha.com.
 - Les fichiers `api/checkout.js`, `api/payment-status.js` (Mollie) ne sont plus utilisés par le site ; on peut les garder pour plus tard.

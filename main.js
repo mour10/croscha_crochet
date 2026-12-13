@@ -6,7 +6,7 @@ document.documentElement.classList.add("js-on");
 
 /* ===== RÉGLAGE : numéro WhatsApp qui reçoit les commandes =====
    Format international, chiffres uniquement, sans + ni espaces (ex. "31612345678").
-   Laisser vide ("") : en attendant, la commande est envoyée par e-mail à crochet.croscha@gmail.com. */
+   Laisser vide ("") : en attendant, la commande est envoyée par e-mail à contact@crochetcroscha.com. */
 const WHATSAPP_NUMBER = "";
 
 const iconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.6 1.6 3.6 2 4.8.8s.4-3.6-1.2-3.6-2.4 2.4-.8 4"/></svg>`;
@@ -423,7 +423,7 @@ function checkout() {
   const num = WHATSAPP_NUMBER.replace(/\D/g, "");
   if (!num) {
     // Pas encore de numéro WhatsApp : la commande part par e-mail pour ne rien perdre.
-    window.location.href = "mailto:crochet.croscha@gmail.com?subject=" + encodeURIComponent("Commande Croscha Crochet") + "&body=" + encodeURIComponent(waMessage());
+    window.location.href = "mailto:contact@crochetcroscha.com?subject=" + encodeURIComponent("Commande Croscha Crochet") + "&body=" + encodeURIComponent(waMessage());
     return;
   }
   window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(waMessage()), "_blank", "noopener");
@@ -483,7 +483,7 @@ function escapeHtmlToast(str) {
 /* Inscription newsletter (page contact) */
 function newsletterSubmit(form) {
   const m = form.querySelector("input").value;
-  window.location.href = "mailto:crochet.croscha@gmail.com?subject=" + encodeURIComponent(t("Inscription à la newsletter")) +
+  window.location.href = "mailto:contact@crochetcroscha.com?subject=" + encodeURIComponent(t("Inscription à la newsletter")) +
     "&body=" + encodeURIComponent(t("Bonjour, je souhaite recevoir les nouveautés Croscha Crochet à cette adresse :") + " " + m);
   showToast(t("Ton application mail s’ouvre : envoie le message pour confirmer ton inscription ♥"));
   form.reset();
