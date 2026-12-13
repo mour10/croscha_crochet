@@ -729,3 +729,9 @@ nav.links a.active::after{
 /* Panier : la miniature reste dans sa case */
 .di-media{position:relative;overflow:hidden;}
 .di-media .media-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+/* Les boutons gardent toujours la couleur du site (même si l'écran du visiteur est en mode sombre) */
+:root{color-scheme:light;}
+button{color:inherit;}
+.size-btn,.qty button{color:var(--ink);}
+.size-btn.active,.size-btn:hover{color:var(--cream);}
