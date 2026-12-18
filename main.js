@@ -7,7 +7,7 @@ document.documentElement.classList.add("js-on");
 /* ===== RÉGLAGE : numéro WhatsApp qui reçoit les commandes =====
    Format international, chiffres uniquement, sans + ni espaces (ex. "31612345678").
    Laisser vide ("") : en attendant, la commande est envoyée par e-mail à contact@crochetcroscha.com. */
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "31684847164";
 
 const iconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.6 1.6 3.6 2 4.8.8s.4-3.6-1.2-3.6-2.4 2.4-.8 4"/></svg>`;
 
