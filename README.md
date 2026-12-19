@@ -109,26 +109,9 @@ confiance, pas à un usage grand public. Ne partage jamais ces identifiants en d
       Pour les héberger soi-même : télécharger Cormorant Garamond et Poppins (woff2) dans `fonts/`
       et remplacer les balises `<link>` Google par des `@font-face` dans `styles.css`
 
-## Paiement (Mollie)
+## Paiement
 
-Parcours : panier → `commande.html` (adresse + pays) → `POST /api/checkout` (prix **recalculés côté serveur**
-depuis `products.json`) → page de paiement hébergée Mollie (iDEAL, carte, Apple Pay, PayPal selon ce qui est
-activé dans le tableau de bord Mollie) → retour sur `merci.html`, qui vérifie le statut via `/api/payment-status`.
-
-Variables d'environnement Vercel (Settings → Environment Variables) :
-
-| Variable | Valeur |
-|---|---|
-| `MOLLIE_API_KEY` | clé **test** (`test_…`) pour essayer ; clé **live** (`live_…`) une fois le compte validé |
-| `SITE_URL` | (facultatif) `https://www.crochetcroscha.com` — sinon déduit de la requête |
-
-Après avoir ajouté la variable : Deployments → Redeploy.
-
-À personnaliser : `lib/shipping.js` (pays livrés et frais — **valeurs d'exemple**).
-
-Les détails de chaque commande (articles, tailles, adresse, e-mail) sont visibles dans le tableau de bord Mollie,
-dans les *metadata* du paiement. Il n'y a ni base de données ni envoi d'e-mail automatique propre au site,
-et **le stock n'est pas décompté** : une pièce unique peut techniquement être commandée deux fois.
+Les commandes passent par WhatsApp (lien de paiement envoyé ensuite). Le code Mollie a été retiré du site.
 
 ## Stack
 
@@ -156,4 +139,4 @@ La fiche produit affiche alors un carrousel (glisser au doigt, flèches sur ordi
 
 - Il n'y a plus de paiement sur le site : le bouton « Commander sur WhatsApp » (panier et page `commande.html`) ouvre WhatsApp avec le message déjà écrit (articles, tailles, quantités, total). Le client n'a qu'à appuyer sur « Envoyer ».
 - **Numéro WhatsApp : constante `WHATSAPP_NUMBER` tout en haut de `main.js`** (format international, chiffres seulement, ex. `"31612345678"`). Tant qu'elle est vide, la commande est envoyée par e-mail à contact@crochetcroscha.com.
-- Les fichiers `api/checkout.js`, `api/payment-status.js` (Mollie) ne sont plus utilisés par le site ; on peut les garder pour plus tard.
+- Les routes de paiement Mollie (checkout, payment-status, shipping) et `merci.html` ont été supprimées (sécurité) ; elles restent dans l’historique Git si besoin.
