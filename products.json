@@ -865,5 +865,23 @@
     ],
     "img": "images/product-86.jpg",
     "availability": "commande"
+  },
+  {
+    "id": 87,
+    "cat": "ensemble",
+    "name": "Ensemble Vert Olive Ajouré",
+    "price": 70,
+    "tones": [
+      "#8A9A2B",
+      "#5E6B1C"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main en maille ajourée vert olive : top bandeau triangle noué sur les côtés et mini-jupe à cordons.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-87.jpg",
+    "availability": "commande"
   }
 ]

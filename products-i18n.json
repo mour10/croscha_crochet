@@ -466,5 +466,15 @@
       "name": "Fuchsia Set met Blauwe Bloemen",
       "desc": "Met de hand gehaakte tweedelige set: bandeau en short met hoge taille in fuchsia steek, felblauwe biesjes en kleine blauwe bloemetjes in reliëf. Strikkoord aan de taille."
     }
+  },
+  "87": {
+    "en": {
+      "name": "Olive Green Open-Knit Set",
+      "desc": "Hand-crocheted two-piece set in open olive-green stitch: triangle bandeau top tied at the sides and a mini skirt with drawstrings."
+    },
+    "nl": {
+      "name": "Olijfgroene Opengewerkte Set",
+      "desc": "Met de hand gehaakte tweedelige set in opengewerkte olijfgroene steek: driehoekig bandeautopje met strikjes aan de zijkanten en een minirokje met koordjes."
+    }
   }
 }
