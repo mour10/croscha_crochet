@@ -774,5 +774,24 @@
     ],
     "img": "images/product-82.jpg",
     "availability": "stock"
+  },
+  {
+    "id": 83,
+    "cat": "robe",
+    "name": "Robe Longue Verte Filet",
+    "price": 60,
+    "tones": [
+      "#1F4A2A",
+      "#EFE8D8"
+    ],
+    "desc": "Robe longue crochetée à la main en maille filet ajourée vert forêt : dos nu à nouer au cou, découpe à la taille, fente haute sur le côté et longs liens.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "img": "images/product-83.jpg",
+    "availability": "stock"
   }
 ]
