@@ -776,3 +776,18 @@ button{color:inherit;}
 
 .modal-buy-opt{margin-bottom:12px}
 .modal-buy-opt .sizes{margin-top:8px}
+
+/* Barre d'achat compacte : plus de place pour la photo */
+.modal-buy{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.modal-buy-opt,.modal-buy-colors{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.modal-buy-opt .opt-label,.modal-buy-colors .opt-label,.modal-buy .opt-label{margin:0;white-space:nowrap;min-width:54px;font-size:.82rem}
+.modal-buy-opt .sizes,.modal-buy-colors .colors{margin-top:0;flex-wrap:wrap;gap:8px}
+.modal-buy-row{align-items:center;margin-bottom:8px}
+.modal-buy-row .modal-buy-sizes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.modal-buy-row .opt-label{display:inline;margin:0}
+.modal-buy .size-btn{height:36px;min-width:38px;padding:0 12px;font-size:.82rem}
+.modal-buy .size-btn.opt-btn{padding:0 16px}
+.color-btn{width:30px;height:30px}
+.modal-buy-price{font-size:1.45rem}
+.modal-buy .modal-actions .qty{padding:4px 10px}
+.modal-buy .btn-primary{padding-top:12px;padding-bottom:12px}
