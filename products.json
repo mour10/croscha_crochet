@@ -883,5 +883,23 @@
     ],
     "img": "images/product-87.jpg",
     "availability": "commande"
+  },
+  {
+    "id": 88,
+    "cat": "ensemble",
+    "name": "Ensemble Bleu Camouflage Lacets Noirs",
+    "price": 60,
+    "tones": [
+      "#1E5BC6",
+      "#111111"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main : bandeau en laine bleue chinée camouflage avec lacet noir sur le devant, et short taille haute noir à liseré bleu.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-88.jpg",
+    "availability": "commande"
   }
 ]
