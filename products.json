@@ -817,6 +817,15 @@
         "choices": [
           "Jupe",
           "Short"
+        ],
+        "imgs": [
+          [
+            "images/product-84.jpg",
+            "images/product-84b.jpg"
+          ],
+          [
+            "images/product-84c.jpg"
+          ]
         ]
       }
     ],

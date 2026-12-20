@@ -307,7 +307,8 @@ function initCatalog() {
 /* ---------------- MODAL PRODUIT ---------------- */
 /* Galerie : p.imgs (liste) sinon p.img. Plusieurs photos = carrousel à faire glisser. */
 function galleryHtml(p) {
-  const imgs = hasColors(p) ? colorImgs(p, selectedColor) : ((p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []));
+  const optImgs = (p.options || []).map((o, k) => o.imgs && o.imgs[selectedOpts[k] || 0]).find(Boolean);
+  const imgs = optImgs ? optImgs : hasColors(p) ? colorImgs(p, selectedColor) : ((p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []));
   if (!imgs.length) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.6 1.6 3.6 2 4.8.8s.4-3.6-1.2-3.6-2.4 2.4-.8 4"/></svg>';
   const many = imgs.length > 1;
   return `<div class="gal">
@@ -428,6 +429,7 @@ function openProduct(id) {
     if (!b) return;
     selectedOpts[+row.dataset.opt] = +b.dataset.i;
     row.querySelectorAll(".opt-btn").forEach(x => x.classList.toggle("active", x === b));
+    if (p.options.some(o => o.imgs)) document.getElementById("galWrap").innerHTML = galleryHtml(p);
   }));
   const cr = document.getElementById("colorRow");
   if (cr) cr.addEventListener("click", e => {
