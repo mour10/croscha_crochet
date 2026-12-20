@@ -285,7 +285,11 @@
     "custom": {
       "label": "Drapeau souhaité",
       "placeholder": "Ex : Sénégal, Mali, Côte d'Ivoire…"
-    }
+    },
+    "imgs": [
+      "images/product-33.jpg",
+      "images/product-42b.jpg"
+    ]
   },
   {
     "id": 43,
