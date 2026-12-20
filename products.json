@@ -112,25 +112,6 @@
     "availability": "commande"
   },
   {
-    "id": 19,
-    "cat": "ensemble",
-    "name": "Ensemble Marinière Cap Vert",
-    "price": 72,
-    "tones": [
-      "#1B2A4A",
-      "#E7E2D6"
-    ],
-    "img": "images/product-10.jpg",
-    "desc": "Ensemble bandeau marine, blanc et rouge à fleurs jaunes, short assorti à rayures.",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
-    ],
-    "availability": "commande"
-  },
-  {
     "id": 20,
     "cat": "sac",
     "name": "Sac Tote Cacao",
@@ -177,25 +158,6 @@
       "XS",
       "S",
       "M"
-    ],
-    "availability": "commande"
-  },
-  {
-    "id": 27,
-    "cat": "ensemble",
-    "name": "Ensemble Moutarde Volanté",
-    "price": 72,
-    "tones": [
-      "#A9772E",
-      "#F1ECE2"
-    ],
-    "img": "images/product-18.jpg",
-    "desc": "Ensemble bandeau et short moutarde, bordures à volants blancs contrastés.",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
     ],
     "availability": "commande"
   },
@@ -277,24 +239,6 @@
     ],
     "img": "images/product-29.jpg",
     "desc": "Ensemble body à cut-out et pantalon large en filet, rayures bleu marine, blanc et rouge.",
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "availability": "commande"
-  },
-  {
-    "id": 39,
-    "cat": "ensemble",
-    "name": "Ensemble Fleurs Fuchsia",
-    "price": 60,
-    "tones": [
-      "#C4126B",
-      "#4FA5C4"
-    ],
-    "img": "images/product-30.jpg",
-    "desc": "Ensemble bandeau et short fuchsia, fleurs crochetées bleues, liens à nouer à la taille.",
     "sizes": [
       "XS",
       "S",
@@ -811,7 +755,8 @@
     "sizes": [
       "XS",
       "S",
-      "M"
+      "M",
+      "L"
     ],
     "img": "images/product-84.jpg",
     "availability": "commande",
@@ -831,7 +776,8 @@
     "imgs": [
       "images/product-84.jpg",
       "images/product-84b.jpg",
-      "images/product-84c.jpg"
+      "images/product-84c.jpg",
+      "images/product-18.jpg"
     ]
   },
   {
@@ -847,10 +793,15 @@
     "sizes": [
       "XS",
       "S",
-      "M"
+      "M",
+      "L"
     ],
     "img": "images/product-85.jpg",
-    "availability": "commande"
+    "availability": "commande",
+    "imgs": [
+      "images/product-85.jpg",
+      "images/product-10.jpg"
+    ]
   },
   {
     "id": 86,
@@ -868,7 +819,11 @@
       "M"
     ],
     "img": "images/product-86.jpg",
-    "availability": "commande"
+    "availability": "commande",
+    "imgs": [
+      "images/product-86.jpg",
+      "images/product-30.jpg"
+    ]
   },
   {
     "id": 87,
