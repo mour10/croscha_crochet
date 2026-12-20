@@ -54,8 +54,33 @@ function bandInk(hex) {
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#222" : "#fff";
 }
+function topSvg() {
+  const col = b => customBands[b] === null ? "#e6dfd0" : BAND_COLORS[customBands[b]][1];
+  const flower = customBands[2] !== null ? col(2) : (customBands[0] !== null ? col(0) : "#b9b09c");
+  const shape = "M30 84 Q70 62 118 38 Q150 34 174 50 Q182 66 178 84 L150 94 Q154 130 150 168 L36 168 Q32 125 30 84 Z";
+  const petals = [0, 72, 144, 216, 288].map(a => `<ellipse cx="95" cy="107" rx="5.5" ry="9" transform="rotate(${a} 95 116)" fill="${flower}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>`).join("");
+  return `<svg class="top-svg" viewBox="0 0 210 196" role="img" aria-label="${t("Aperçu du haut")}">
+    <defs>
+      <clipPath id="topClip"><path d="${shape}"/></clipPath>
+      <pattern id="stitch" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="none"/><path d="M0 4.4h6" stroke="rgba(0,0,0,.16)" stroke-width="1"/><path d="M3 0v3.4" stroke="rgba(255,255,255,.14)" stroke-width="1"/></pattern>
+      <linearGradient id="topShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+    </defs>
+    <ellipse cx="105" cy="183" rx="62" ry="6" fill="rgba(0,0,0,.08)"/>
+    <g clip-path="url(#topClip)">
+      <rect class="top-band ${customActive === 0 ? "on" : ""}" data-band="0" x="20" y="30" width="52" height="150" fill="${col(0)}"/>
+      <rect class="top-band ${customActive === 1 ? "on" : ""}" data-band="1" x="72" y="30" width="46" height="150" fill="${col(1)}"/>
+      <rect class="top-band ${customActive === 2 ? "on" : ""}" data-band="2" x="118" y="30" width="70" height="150" fill="${col(2)}"/>
+      <rect x="20" y="30" width="170" height="150" fill="url(#stitch)" pointer-events="none"/>
+      <rect x="20" y="30" width="170" height="150" fill="url(#topShade)" pointer-events="none"/>
+    </g>
+    <path d="${shape}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/>
+    <g pointer-events="none">${petals}<circle cx="95" cy="116" r="4" fill="#f3e9c6" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g>
+    <path d="M62 168q-2 10 2 18M138 168q2 10-2 18" stroke="${col(0)}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
 function bandsInner() {
-  return `<div class="band-preview" id="bandPreview">${BAND_POS.map((pos, b) => {
+  return `<div class="top-wrap">${topSvg()}</div>
+  <div class="band-preview" id="bandPreview">${BAND_POS.map((pos, b) => {
     const i = customBands[b], on = customActive === b;
     const bg = i === null ? "" : `background:${BAND_COLORS[i][1]};color:${bandInk(BAND_COLORS[i][1])}`;
     return `<button type="button" class="band-seg ${on ? "on" : ""} ${i === null ? "empty" : ""}" data-band="${b}" style="${bg}"><small>${t(pos)}</small><b>${i === null ? "+" : t(BAND_COLORS[i][0])}</b></button>`;
@@ -374,6 +399,8 @@ function openProduct(id) {
   if (cbox) {
     const redraw = () => { document.getElementById("bandsWrap").innerHTML = bandsInner(); };
     cbox.addEventListener("click", e => {
+      const tb = e.target.closest(".top-band");
+      if (tb) { customActive = +tb.dataset.band; redraw(); return; }
       const seg = e.target.closest(".band-seg");
       if (seg) { customActive = +seg.dataset.band; redraw(); return; }
       const pb = e.target.closest(".pal-btn");

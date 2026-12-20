@@ -767,3 +767,8 @@ button{color:inherit;}
 .pal-btn.active span{opacity:1}
 .pal-btn.active{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--olive-dark)}
 .band-reset{display:block;margin:14px auto 0;background:none;border:0;color:#7a756a;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer}
+
+.top-wrap{display:flex;justify-content:center;margin:2px 0 12px;background:radial-gradient(circle at 50% 40%,#fbf8f1,#f1eadb);border-radius:16px;padding:10px 0}
+.top-svg{width:min(240px,70%);height:auto;display:block}
+.top-band{cursor:pointer}
+.top-band.on{stroke:rgba(255,255,255,.0)}
