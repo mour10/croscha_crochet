@@ -42,6 +42,36 @@ let currentFilter = "tout";
 let selectedSize = null;
 let selectedColor = 0;
 let customNote = "";
+let customBands = [null, null, null];
+const BAND_COLORS = [
+  ["Rouge", "#C4262B"], ["Orange", "#E8731A"], ["Jaune", "#E0AE2A"], ["Vert", "#2E7D32"], ["Vert clair", "#8BC34A"], ["Bleu ciel", "#6EC1E4"],
+  ["Bleu", "#1F5FBF"], ["Bleu marine", "#1B2A5C"], ["Violet", "#7B3FA0"], ["Rose", "#E75A9C"], ["Fuchsia", "#C2185B"], ["Marron", "#7A4B2A"],
+  ["Blanc", "#F5F1E8"], ["Gris", "#9AA0A6"], ["Noir", "#1B1B1B"],
+];
+const BAND_POS = ["Gauche", "Centre", "Droite"];
+function customBoxHtml(p) {
+  return `<div class="custom-box" id="customBox">
+    <div class="custom-title">${t("Personnalise ton haut")} <span class="opt-tag">${t("Personnalisable")}</span></div>
+    <label class="opt-label" for="customNote">${t(p.custom.label)}</label>
+    <input id="customNote" class="custom-input" type="text" maxlength="80" value="${customNote.replace(/"/g, "&quot;")}" placeholder="${t(p.custom.placeholder)}">
+    <div class="custom-or">${t("ou choisis tes couleurs")}</div>
+    <div class="band-preview" id="bandPreview">${customBands.map(i => `<i style="background:${i === null ? "transparent" : BAND_COLORS[i][1]}"></i>`).join("")}</div>
+    ${BAND_POS.map((pos, b) => `<div class="band-row"><span class="band-label">${t(pos)}</span><div class="band-sw">
+      ${BAND_COLORS.map((c, i) => `<button type="button" class="band-btn ${customBands[b] === i ? "active" : ""}" data-band="${b}" data-i="${i}" style="--sw:${c[1]}" aria-label="${t(c[0])}" title="${t(c[0])}"></button>`).join("")}
+    </div></div>`).join("")}
+  </div>`;
+}
+function customNoteValue(p) {
+  const inp = document.getElementById("customNote");
+  const text = ((inp && inp.value) || customNote || "").trim();
+  const some = customBands.some(i => i !== null), all = customBands.every(i => i !== null);
+  if (some && !all) return { err: t("Choisis les 3 couleurs (gauche, centre, droite)") };
+  if (!text && !all) return { err: t("Indique un drapeau ou choisis tes couleurs") };
+  const parts = [];
+  if (text) parts.push(text);
+  if (all) parts.push(t("Couleurs") + " (" + BAND_POS.map((pos, b) => t(pos).toLowerCase() + " : " + t(BAND_COLORS[customBands[b]][0])).join(", ") + ")");
+  return { text, note: parts.join(" · ") };
+}
 function hasColors(p) { return p.colors && p.colors.length > 1; }
 function colorImgs(p, i) { const c = p.colors && p.colors[i]; return c ? (c.imgs && c.imgs.length ? c.imgs : [c.img]) : null; }
 let modalQty = 1;
@@ -268,7 +298,7 @@ function openProduct(id) {
   selectedSize = p.sizes[0];
   if (!(window._keepColor)) selectedColor = 0;
   modalQty = 1;
-  if (currentModalId !== id) customNote = "";
+  if (currentModalId !== id) { customNote = ""; customBands = [null, null, null]; }
   currentModalId = id;
   const tr = pTr(p);
   document.getElementById("modalContent").innerHTML = `
@@ -291,6 +321,7 @@ function openProduct(id) {
         <div class="modal-price">${p.price} €</div>
         <div class="modal-avail">${availBadgeHtml(p)}</div>
         <p class="modal-desc">${tr.desc}</p>
+        ${p.custom ? customBoxHtml(p) : ""}
       </div>
     </div>
     <div class="modal-buy">
@@ -300,10 +331,7 @@ function openProduct(id) {
           ${p.colors.map((c, i) => `<button type="button" class="color-btn ${i === selectedColor ? 'active' : ''}" data-color="${i}" style="--sw:${c.hex}" aria-label="${cTr(p, i)}"></button>`).join("")}
         </div>
       </div>` : ""}
-      ${p.custom ? `<div class="modal-buy-custom">
-        <label class="opt-label" for="customNote">${t(p.custom.label)} <span class="opt-tag">${t("Personnalisable")}</span></label>
-        <input id="customNote" class="custom-input" type="text" maxlength="80" value="${customNote.replace(/"/g, "&quot;")}" placeholder="${t(p.custom.placeholder)}">
-      </div>` : ""}
+
       <div class="modal-buy-row">
         <div class="modal-buy-sizes">
           <span class="opt-label">${t("Taille")}</span>
@@ -330,6 +358,18 @@ function openProduct(id) {
     document.querySelectorAll(".size-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
   });
+  const cbox = document.getElementById("customBox");
+  if (cbox) {
+    cbox.addEventListener("click", e => {
+      const bt = e.target.closest(".band-btn");
+      if (!bt) return;
+      const b = +bt.dataset.band, i = +bt.dataset.i;
+      customBands[b] = customBands[b] === i ? null : i;
+      cbox.querySelectorAll(`.band-btn[data-band="${b}"]`).forEach(x => x.classList.toggle("active", +x.dataset.i === customBands[b]));
+      document.querySelectorAll("#bandPreview i").forEach((el, k) => el.style.background = customBands[k] === null ? "transparent" : BAND_COLORS[customBands[k]][1]);
+    });
+    document.getElementById("customNote").addEventListener("input", e => { customNote = e.target.value; });
+  }
   const cr = document.getElementById("colorRow");
   if (cr) cr.addEventListener("click", e => {
     const b = e.target.closest(".color-btn");
@@ -373,10 +413,9 @@ function addToCart(id, qty, silent) {
   const color = hasColors(p) ? selectedColor : null;
   let note = "";
   if (p.custom) {
-    const inp = document.getElementById("customNote");
-    note = ((inp && inp.value) || customNote || "").trim();
-    if (!note) { showToast(t("Indique le drapeau souhaité")); if (inp) inp.focus(); return; }
-    customNote = note;
+    const r = customNoteValue(p);
+    if (r.err) { showToast(r.err); const bx = document.getElementById("customBox"); if (bx) bx.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    note = r.note; customNote = r.text;
   }
   const existing = cart.find(c => c.id === id && c.size === size && (c.color ?? null) === color && (c.note || "") === note);
   if (existing) { existing.qty += qty; }
@@ -421,7 +460,7 @@ function renderDrawer() {
       <div class="di-media" style="--tone1:${c.tones[0]};--tone2:${c.tones[1]}">${c.img ? `<img src="${c.img}" alt="${pTr(c).name}" class="media-img">` : iconSVG}</div>
       <div class="di-info">
         <div class="di-name">${pTr(c).name}</div>
-        <div class="di-meta">${c.color != null ? cTr(c, c.color) + " · " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? " · " + t("Drapeau") + " : " + escapeHtmlToast(c.note) : ""}</div>
+        <div class="di-meta">${c.color != null ? cTr(c, c.color) + " · " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? " · " + t("Personnalisation") + " : " + escapeHtmlToast(c.note) : ""}</div>
         <div class="di-row">
           <div class="qty">
             <button onclick="changeQty(${i},-1)">−</button>
@@ -444,7 +483,7 @@ function renderDrawer() {
    Le client n'a plus qu'à appuyer sur « Envoyer ». */
 function waMessage() {
   const eur = (n) => fmtEur(n);
-  const lines = cart.map(c => `• ${pTr(c).name} (${c.color != null ? cTr(c, c.color) + ", " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? ", " + t("Drapeau") + " : " + c.note : ""}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
+  const lines = cart.map(c => `• ${pTr(c).name} (${c.color != null ? cTr(c, c.color) + ", " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? ", " + t("Personnalisation") + " : " + c.note : ""}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
   const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
   return [
     t("Bonjour Croscha Crochet 👋 Je souhaite passer commande :"), "",
