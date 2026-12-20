@@ -847,5 +847,23 @@
     ],
     "img": "images/product-85.jpg",
     "availability": "commande"
+  },
+  {
+    "id": 86,
+    "cat": "ensemble",
+    "name": "Ensemble Fuchsia Fleurs Bleues",
+    "price": 60,
+    "tones": [
+      "#C2185B",
+      "#1E88E5"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main : bandeau et short taille haute en maille fuchsia, liserés bleu vif et petites fleurs bleues en relief. Cordon noué à la taille.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-86.jpg",
+    "availability": "commande"
   }
 ]
