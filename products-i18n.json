@@ -229,12 +229,20 @@
   },
   "63": {
     "en": {
-      "name": "Black Ribbed Beanie",
-      "desc": "Crocheted beanie in soft, fluffy wool, black rib stitch. Slightly rolled brim, unisex fit."
+      "name": "Ribbed Beanie",
+      "desc": "Crocheted beanie in soft, fluffy wool, rib stitch. Slightly rolled brim, unisex fit. Available in black or white.",
+      "colors": [
+        "Black",
+        "White"
+      ]
     },
     "nl": {
-      "name": "Zwarte Geribde Muts",
-      "desc": "Gehaakte muts van zachte, pluizige wol, zwarte ribsteek. Licht omgeslagen rand, unisex pasvorm."
+      "name": "Geribbelde Muts",
+      "desc": "Gehaakte muts van zachte, pluizige wol, ribsteek. Licht omgeslagen rand, unisex pasvorm. Verkrijgbaar in zwart of wit.",
+      "colors": [
+        "Zwart",
+        "Wit"
+      ]
     }
   },
   "65": {

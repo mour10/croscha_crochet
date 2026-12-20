@@ -410,18 +410,32 @@
   {
     "id": 63,
     "cat": "bonnet",
-    "name": "Bonnet Côtelé Noir",
-    "price": 32,
+    "name": "Bonnet Côtelé",
+    "price": 35,
     "tones": [
       "#1C1C1E",
-      "#2B2B2D"
+      "#F3EDE2"
     ],
     "img": "images/product-54.jpg",
-    "desc": "Bonnet crocheté en laine douce et duveteuse, point côtelé noir. Bord légèrement roulé, coupe unisexe.",
+    "desc": "Bonnet crocheté en laine douce et duveteuse, point côtelé. Bord légèrement roulé, coupe unisexe. Disponible en noir ou en blanc.",
     "sizes": [
       "Unique"
     ],
-    "availability": "stock"
+    "availability": "stock",
+    "colors": [
+      {
+        "key": "noir",
+        "name": "Noir",
+        "hex": "#1C1C1E",
+        "img": "images/product-54.jpg"
+      },
+      {
+        "key": "blanc",
+        "name": "Blanc",
+        "hex": "#F3EDE2",
+        "img": "images/product-63b.jpg"
+      }
+    ]
   },
   {
     "id": 65,
