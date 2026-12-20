@@ -773,3 +773,6 @@ button{color:inherit;}
 .top-svg{width:min(240px,70%);height:auto;display:block}
 .top-band{cursor:pointer}
 .top-band.on{stroke:rgba(255,255,255,.0)}
+
+.modal-buy-opt{margin-bottom:12px}
+.modal-buy-opt .sizes{margin-top:8px}

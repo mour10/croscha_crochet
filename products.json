@@ -793,5 +793,32 @@
     ],
     "img": "images/product-83.jpg",
     "availability": "commande"
+  },
+  {
+    "id": 84,
+    "cat": "ensemble",
+    "name": "Ensemble Caramel Volants Blancs",
+    "price": 75,
+    "tones": [
+      "#A8581A",
+      "#F3EDE2"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main en maille caramel : bandeau et bas assortis, bordures à volants blancs. Le bas se choisit en jupe ou en short.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-84.jpg",
+    "availability": "commande",
+    "options": [
+      {
+        "label": "Bas",
+        "choices": [
+          "Jupe",
+          "Short"
+        ]
+      }
+    ]
   }
 ]

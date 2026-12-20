@@ -42,6 +42,8 @@ let currentFilter = "tout";
 let selectedSize = null;
 let selectedColor = 0;
 let customNote = "";
+let selectedOpts = [];
+function optsText(p, opts) { return (p.options || []).map((o, k) => t(o.label) + " : " + t(o.choices[(opts || [])[k] || 0])).join(", "); }
 let customBands = [null, null, null, null];
 const BAND_COLORS = [
   ["Rouge", "#C4262B"], ["Orange", "#E8731A"], ["Jaune", "#E0AE2A"], ["Vert", "#2E7D32"], ["Vert clair", "#8BC34A"], ["Bleu ciel", "#6EC1E4"],
@@ -333,7 +335,7 @@ function openProduct(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
   selectedSize = p.sizes[0];
-  if (!(window._keepColor)) selectedColor = 0;
+  if (!(window._keepColor)) { selectedColor = 0; selectedOpts = (p.options || []).map(() => 0); }
   modalQty = 1;
   if (currentModalId !== id) { customNote = ""; customBands = [null, null, null, null]; customActive = 0; }
   currentModalId = id;
@@ -369,6 +371,12 @@ function openProduct(id) {
         </div>
       </div>` : ""}
 
+      ${(p.options || []).map((o, k) => `<div class="modal-buy-opt">
+        <span class="opt-label">${t(o.label)}</span>
+        <div class="sizes opt-row" data-opt="${k}">
+          ${o.choices.map((c, i) => `<button type="button" class="size-btn opt-btn ${i === (selectedOpts[k] || 0) ? 'active' : ''}" data-i="${i}">${t(c)}</button>`).join("")}
+        </div>
+      </div>`).join("")}
       <div class="modal-buy-row">
         <div class="modal-buy-sizes">
           <span class="opt-label">${t("Taille")}</span>
@@ -392,7 +400,7 @@ function openProduct(id) {
     const b = e.target.closest(".size-btn");
     if (!b) return;
     selectedSize = b.dataset.size;
-    document.querySelectorAll(".size-btn").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll("#sizeRow .size-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
   });
   const cbox = document.getElementById("customBox");
@@ -415,6 +423,12 @@ function openProduct(id) {
     });
     document.getElementById("customNote").addEventListener("input", e => { customNote = e.target.value; });
   }
+  document.querySelectorAll(".opt-row").forEach(row => row.addEventListener("click", e => {
+    const b = e.target.closest(".opt-btn");
+    if (!b) return;
+    selectedOpts[+row.dataset.opt] = +b.dataset.i;
+    row.querySelectorAll(".opt-btn").forEach(x => x.classList.toggle("active", x === b));
+  }));
   const cr = document.getElementById("colorRow");
   if (cr) cr.addEventListener("click", e => {
     const b = e.target.closest(".color-btn");
@@ -446,6 +460,7 @@ function quickAdd(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
   if (p.custom) { openProduct(id); return; }
+  selectedOpts = (p.options || []).map(() => 0);
   selectedSize = p.sizes[0];
   selectedColor = 0;
   addToCart(id, 1, true);
@@ -462,14 +477,16 @@ function addToCart(id, qty, silent) {
     if (r.err) { showToast(r.err); const bx = document.getElementById("customBox"); if (bx) bx.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     note = r.note; customNote = r.text;
   }
-  const existing = cart.find(c => c.id === id && c.size === size && (c.color ?? null) === color && (c.note || "") === note);
+  const opts = (p.options || []).length ? selectedOpts.slice(0, p.options.length) : null;
+  const optsKey = opts ? JSON.stringify(opts) : "";
+  const existing = cart.find(c => c.id === id && c.size === size && (c.color ?? null) === color && (c.note || "") === note && (c.opts ? JSON.stringify(c.opts) : "") === optsKey);
   if (existing) { existing.qty += qty; }
-  else { cart.push({ ...p, size, color, note, qty, ...(color !== null ? { img: colorImgs(p, color)[0] } : {}) }); }
+  else { cart.push({ ...p, size, color, note, opts, qty, ...(color !== null ? { img: colorImgs(p, color)[0] } : {}) }); }
   saveCart();
   updateCartCount();
   renderDrawer();
   if (!silent) closeAll();
-  showCartToast(color !== null ? { ...p, img: colorImgs(p, color)[0] } : p, size, qty, color);
+  showCartToast(color !== null ? { ...p, img: colorImgs(p, color)[0] } : p, size, qty, color, opts);
 }
 function changeQty(index, delta) {
   cart[index].qty += delta;
@@ -505,7 +522,7 @@ function renderDrawer() {
       <div class="di-media" style="--tone1:${c.tones[0]};--tone2:${c.tones[1]}">${c.img ? `<img src="${c.img}" alt="${pTr(c).name}" class="media-img">` : iconSVG}</div>
       <div class="di-info">
         <div class="di-name">${pTr(c).name}</div>
-        <div class="di-meta">${c.color != null ? cTr(c, c.color) + " · " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? " · " + t("Personnalisation") + " : " + escapeHtmlToast(c.note) : ""}</div>
+        <div class="di-meta">${c.color != null ? cTr(c, c.color) + " · " : ""}${c.opts ? optsText(c, c.opts) + " · " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? " · " + t("Personnalisation") + " : " + escapeHtmlToast(c.note) : ""}</div>
         <div class="di-row">
           <div class="qty">
             <button onclick="changeQty(${i},-1)">−</button>
@@ -528,7 +545,7 @@ function renderDrawer() {
    Le client n'a plus qu'à appuyer sur « Envoyer ». */
 function waMessage() {
   const eur = (n) => fmtEur(n);
-  const lines = cart.map(c => `• ${pTr(c).name} (${c.color != null ? cTr(c, c.color) + ", " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? ", " + t("Personnalisation") + " : " + c.note : ""}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
+  const lines = cart.map(c => `• ${pTr(c).name} (${c.color != null ? cTr(c, c.color) + ", " : ""}${c.opts ? optsText(c, c.opts) + ", " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? ", " + t("Personnalisation") + " : " + c.note : ""}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
   const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
   return [
     t("Bonjour Croscha Crochet 👋 Je souhaite passer commande :"), "",
@@ -573,7 +590,7 @@ function showToast(msg) {
 
 /* Notification enrichie affichée en bas de l'écran quand un produit est ajouté au panier,
    avec sa photo — pour que ce soit visible et que le client ne l'oublie pas. */
-function showCartToast(product, size, qty, color) {
+function showCartToast(product, size, qty, color, opts) {
   const box = document.getElementById("toast");
   if (!box) return;
   const safeName = escapeHtmlToast(pTr(product).name);
@@ -584,7 +601,7 @@ function showCartToast(product, size, qty, color) {
     ${media}
     <div class="cart-toast-info">
       <strong>${t("Ajouté au panier ✓")}</strong>
-      <span>${safeName}${color != null ? " · " + escapeHtmlToast(cTr(product, color)) : ""} · ${t("Taille")} ${sizeLabel(size)}${qty > 1 ? ` · x${qty}` : ""}</span>
+      <span>${safeName}${color != null ? " · " + escapeHtmlToast(cTr(product, color)) : ""}${opts ? " · " + escapeHtmlToast(optsText(product, opts)) : ""} · ${t("Taille")} ${sizeLabel(size)}${qty > 1 ? ` · x${qty}` : ""}</span>
     </div>
     <button type="button" class="cart-toast-btn" onclick="openCart()">${t("Voir le panier")}</button>
   `;
@@ -618,8 +635,8 @@ function newsletterSubmit(form) {
   }
   if (document.getElementById("modalOverlay")?.classList.contains("show") && currentModalId != null) {
     const keep = selectedSize, q = modalQty;
-    window._keepColor = true; openProduct(currentModalId); window._keepColor = false; selectedSize = keep; modalQty = q;
-    document.querySelectorAll(".size-btn").forEach(x => x.classList.toggle("active", x.dataset.size === keep));
+    const keepOpts = selectedOpts.slice(); window._keepColor = true; openProduct(currentModalId); window._keepColor = false; selectedOpts = keepOpts; document.querySelectorAll('.opt-row').forEach(row => row.querySelectorAll('.opt-btn').forEach(x => x.classList.toggle('active', +x.dataset.i === (selectedOpts[+row.dataset.opt] || 0)))); selectedSize = keep; modalQty = q;
+    document.querySelectorAll("#sizeRow .size-btn").forEach(x => x.classList.toggle("active", x.dataset.size === keep));
     const ql = document.getElementById("modalQtyLabel"); if (ql) ql.textContent = q;
   }
   renderDrawer();
