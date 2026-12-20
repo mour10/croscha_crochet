@@ -181,12 +181,20 @@
  },
  "37": {
   "en": {
-   "name": "Khaki Shorts with Orange Trim",
-   "desc": "Khaki green crocheted shorts, bright orange trim and ties, ecru scalloped edge."
+   "name": "Scalloped Trim Shorts",
+   "desc": "Hand-crocheted shorts with a scalloped edge at the waist and hem and ties at the sides. Available in khaki with orange trim or periwinkle blue with lemon trim.",
+   "colors": [
+    "Khaki & orange",
+    "Blue & lemon"
+   ]
   },
   "nl": {
-   "name": "Kaki Short met Oranje Biesje",
-   "desc": "Gehaakte short in kakigroen, feloranje biesje en koorden, ecru geschulpte rand."
+   "name": "Short met Geschulpt Biesje",
+   "desc": "Met de hand gehaakte short met geschulpte rand aan taille en zoom en koorden opzij. Verkrijgbaar in kaki met oranje biesje of korenbloemblauw met citroengeel biesje.",
+   "colors": [
+    "Kaki & oranje",
+    "Blauw & citroen"
+   ]
   }
  },
  "38": {
@@ -467,16 +475,6 @@
   "nl": {
    "name": "Witte Fietsshort met Roze Biesje",
    "desc": "Met de hand gehaakte fietsshort in witte opengewerkte steek, roze biesje aan taille en zoom, lange olijfgroene koorden opzij."
-  }
- },
- "81": {
-  "en": {
-   "name": "Blue Shorts with Lemon Trim",
-   "desc": "Hand-crocheted shorts in periwinkle blue stitch, scalloped lemon yellow trim at the waist and hem, long fuchsia ties at the sides."
-  },
-  "nl": {
-   "name": "Blauwe Short met Citroen Biesje",
-   "desc": "Met de hand gehaakte short in korenbloemblauw, geschulpt citroengeel biesje aan taille en zoom, lange fuchsia koorden opzij."
   }
  },
  "82": {

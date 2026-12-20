@@ -735,3 +735,12 @@ nav.links a.active::after{
 button{color:inherit;}
 .size-btn,.qty button{color:var(--ink);}
 .size-btn.active,.size-btn:hover{color:var(--cream);}
+
+/* Choix de couleur */
+.card-colors{display:flex;gap:6px;margin-top:2px}
+.card-colors i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block}
+.modal-buy-colors{margin-bottom:12px}
+.modal-buy-colors .opt-label b{font-weight:600;color:var(--ink)}
+.colors{display:flex;gap:10px;margin-top:8px}
+.color-btn{width:34px;height:34px;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer;padding:0}
+.color-btn.active{box-shadow:0 0 0 2px var(--olive-dark)}

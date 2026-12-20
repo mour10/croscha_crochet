@@ -327,21 +327,35 @@
   {
     "id": 37,
     "cat": "short",
-    "name": "Short Kaki Liseré Orange",
+    "name": "Short Liseré Festonné",
     "price": 50,
     "tones": [
       "#5C6B3A",
-      "#EFE8D8"
+      "#5B7FD6"
     ],
     "img": "images/product-28.jpg",
-    "desc": "Short crocheté vert kaki, liseré et liens orange vif, bordure festonnée écrue.",
+    "desc": "Short crocheté à la main, bordure festonnée à la taille et à l'ourlet, liens sur les côtés. Disponible en kaki liseré orange ou en bleu pervenche liseré citron.",
     "sizes": [
       "XS",
       "S",
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "stock",
+    "colors": [
+      {
+        "key": "kaki",
+        "name": "Kaki & orange",
+        "hex": "#5C6B3A",
+        "img": "images/product-28.jpg"
+      },
+      {
+        "key": "bleu",
+        "name": "Bleu & citron",
+        "hex": "#5B7FD6",
+        "img": "images/product-75.jpg"
+      }
+    ]
   },
   {
     "id": 38,
@@ -844,25 +858,6 @@
     ],
     "img": "images/product-74.jpg",
     "desc": "Short cycliste crocheté à la main en maille ajourée blanche, liseré rose à la taille et à l'ourlet, longs cordons vert olive sur les côtés.",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
-    ],
-    "availability": "stock"
-  },
-  {
-    "id": 81,
-    "cat": "short",
-    "name": "Short Bleu Liseré Citron",
-    "price": 50,
-    "tones": [
-      "#5B7FD6",
-      "#F2E27A"
-    ],
-    "img": "images/product-75.jpg",
-    "desc": "Short crocheté à la main en maille bleu pervenche, liseré jaune citron festonné à la taille et à l'ourlet, longs cordons fuchsia sur les côtés.",
     "sizes": [
       "XS",
       "S",

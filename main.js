@@ -40,6 +40,9 @@ let cart = loadCart();
 let products = [];
 let currentFilter = "tout";
 let selectedSize = null;
+let selectedColor = 0;
+function hasColors(p) { return p.colors && p.colors.length > 1; }
+function colorImgs(p, i) { const c = p.colors && p.colors[i]; return c ? (c.imgs && c.imgs.length ? c.imgs : [c.img]) : null; }
 let modalQty = 1;
 let currentModalId = null;
 
@@ -56,6 +59,7 @@ function productCardHtml(p) {
       </div>
       <div class="card-body">
         <div class="card-line"><div class="card-name">${nm}</div><div class="card-price">${p.price} €</div></div>
+        ${hasColors(p) ? `<div class="card-colors">${p.colors.map(c => `<i style="background:${c.hex}"></i>`).join("")}</div>` : ""}
         <div class="card-state ${cmd ? "is-cmd" : ""}"><i></i>${cmd ? t("Sur commande") : t("En stock")}</div>
       </div>
     </div>`;
@@ -233,7 +237,7 @@ function initCatalog() {
 /* ---------------- MODAL PRODUIT ---------------- */
 /* Galerie : p.imgs (liste) sinon p.img. Plusieurs photos = carrousel à faire glisser. */
 function galleryHtml(p) {
-  const imgs = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []);
+  const imgs = hasColors(p) ? colorImgs(p, selectedColor) : ((p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []));
   if (!imgs.length) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.6 1.6 3.6 2 4.8.8s.4-3.6-1.2-3.6-2.4 2.4-.8 4"/></svg>';
   const many = imgs.length > 1;
   return `<div class="gal">
@@ -261,6 +265,7 @@ function openProduct(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
   selectedSize = p.sizes[0];
+  if (!(window._keepColor)) selectedColor = 0;
   modalQty = 1;
   currentModalId = id;
   const tr = pTr(p);
@@ -276,7 +281,7 @@ function openProduct(id) {
     </div>
     <div class="modal-scroll">
       <div class="modal-media" style="--tone1:${p.tones[0]};--tone2:${p.tones[1]}">
-        ${galleryHtml(p)}
+        <div id="galWrap">${galleryHtml(p)}</div>
       </div>
       <div class="modal-body">
         <div class="modal-cat">${labelFor(p.cat).toUpperCase()}</div>
@@ -287,6 +292,12 @@ function openProduct(id) {
       </div>
     </div>
     <div class="modal-buy">
+      ${hasColors(p) ? `<div class="modal-buy-colors">
+        <span class="opt-label">${t("Couleur")} : <b id="colorName">${cTr(p, selectedColor)}</b></span>
+        <div class="colors" id="colorRow">
+          ${p.colors.map((c, i) => `<button type="button" class="color-btn ${i === selectedColor ? 'active' : ''}" data-color="${i}" style="--sw:${c.hex}" aria-label="${cTr(p, i)}"></button>`).join("")}
+        </div>
+      </div>` : ""}
       <div class="modal-buy-row">
         <div class="modal-buy-sizes">
           <span class="opt-label">${t("Taille")}</span>
@@ -313,6 +324,15 @@ function openProduct(id) {
     document.querySelectorAll(".size-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
   });
+  const cr = document.getElementById("colorRow");
+  if (cr) cr.addEventListener("click", e => {
+    const b = e.target.closest(".color-btn");
+    if (!b) return;
+    selectedColor = +b.dataset.color;
+    document.querySelectorAll(".color-btn").forEach(x => x.classList.toggle("active", x === b));
+    document.getElementById("colorName").textContent = cTr(p, selectedColor);
+    document.getElementById("galWrap").innerHTML = galleryHtml(p);
+  });
   document.getElementById("modalOverlay")?.classList.add("show");
   const g = document.getElementById("gallery");
   if (g) g.addEventListener("scroll", () => {
@@ -335,6 +355,7 @@ function quickAdd(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
   selectedSize = p.sizes[0];
+  selectedColor = 0;
   addToCart(id, 1, true);
 }
 function addToCart(id, qty, silent) {
@@ -342,13 +363,15 @@ function addToCart(id, qty, silent) {
   if (!p) return;
   qty = qty || modalQty;
   const size = selectedSize;
-  const existing = cart.find(c => c.id === id && c.size === size);
-  if (existing) { existing.qty += qty; } else { cart.push({ ...p, size, qty }); }
+  const color = hasColors(p) ? selectedColor : null;
+  const existing = cart.find(c => c.id === id && c.size === size && (c.color ?? null) === color);
+  if (existing) { existing.qty += qty; }
+  else { cart.push({ ...p, size, color, qty, ...(color !== null ? { img: colorImgs(p, color)[0] } : {}) }); }
   saveCart();
   updateCartCount();
   renderDrawer();
   if (!silent) closeAll();
-  showCartToast(p, size, qty);
+  showCartToast(color !== null ? { ...p, img: colorImgs(p, color)[0] } : p, size, qty, color);
 }
 function changeQty(index, delta) {
   cart[index].qty += delta;
@@ -384,7 +407,7 @@ function renderDrawer() {
       <div class="di-media" style="--tone1:${c.tones[0]};--tone2:${c.tones[1]}">${c.img ? `<img src="${c.img}" alt="${pTr(c).name}" class="media-img">` : iconSVG}</div>
       <div class="di-info">
         <div class="di-name">${pTr(c).name}</div>
-        <div class="di-meta">${t("Taille")} ${sizeLabel(c.size)}</div>
+        <div class="di-meta">${c.color != null ? cTr(c, c.color) + " · " : ""}${t("Taille")} ${sizeLabel(c.size)}</div>
         <div class="di-row">
           <div class="qty">
             <button onclick="changeQty(${i},-1)">−</button>
@@ -407,7 +430,7 @@ function renderDrawer() {
    Le client n'a plus qu'à appuyer sur « Envoyer ». */
 function waMessage() {
   const eur = (n) => fmtEur(n);
-  const lines = cart.map(c => `• ${pTr(c).name} (${t("Taille")} ${sizeLabel(c.size)}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
+  const lines = cart.map(c => `• ${pTr(c).name} (${c.color != null ? cTr(c, c.color) + ", " : ""}${t("Taille")} ${sizeLabel(c.size)}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
   const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
   return [
     t("Bonjour Croscha Crochet 👋 Je souhaite passer commande :"), "",
@@ -452,7 +475,7 @@ function showToast(msg) {
 
 /* Notification enrichie affichée en bas de l'écran quand un produit est ajouté au panier,
    avec sa photo — pour que ce soit visible et que le client ne l'oublie pas. */
-function showCartToast(product, size, qty) {
+function showCartToast(product, size, qty, color) {
   const box = document.getElementById("toast");
   if (!box) return;
   const safeName = escapeHtmlToast(pTr(product).name);
@@ -463,7 +486,7 @@ function showCartToast(product, size, qty) {
     ${media}
     <div class="cart-toast-info">
       <strong>${t("Ajouté au panier ✓")}</strong>
-      <span>${safeName} · ${t("Taille")} ${sizeLabel(size)}${qty > 1 ? ` · x${qty}` : ""}</span>
+      <span>${safeName}${color != null ? " · " + escapeHtmlToast(cTr(product, color)) : ""} · ${t("Taille")} ${sizeLabel(size)}${qty > 1 ? ` · x${qty}` : ""}</span>
     </div>
     <button type="button" class="cart-toast-btn" onclick="openCart()">${t("Voir le panier")}</button>
   `;
@@ -497,7 +520,7 @@ function newsletterSubmit(form) {
   }
   if (document.getElementById("modalOverlay")?.classList.contains("show") && currentModalId != null) {
     const keep = selectedSize, q = modalQty;
-    openProduct(currentModalId); selectedSize = keep; modalQty = q;
+    window._keepColor = true; openProduct(currentModalId); window._keepColor = false; selectedSize = keep; modalQty = q;
     document.querySelectorAll(".size-btn").forEach(x => x.classList.toggle("active", x.dataset.size === keep));
     const ql = document.getElementById("modalQtyLabel"); if (ql) ql.textContent = q;
   }
