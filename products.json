@@ -48,7 +48,11 @@
       "M",
       "L"
     ],
-    "availability": "commande"
+    "availability": "commande",
+    "imgs": [
+      "images/product-04.jpg",
+      "images/product-13b.jpg"
+    ]
   },
   {
     "id": 14,
