@@ -49,16 +49,28 @@ const BAND_COLORS = [
   ["Blanc", "#F5F1E8"], ["Gris", "#9AA0A6"], ["Noir", "#1B1B1B"],
 ];
 const BAND_POS = ["Gauche", "Centre", "Droite"];
+let customActive = 0;
+function bandInk(hex) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#222" : "#fff";
+}
+function bandsInner() {
+  return `<div class="band-preview" id="bandPreview">${BAND_POS.map((pos, b) => {
+    const i = customBands[b], on = customActive === b;
+    const bg = i === null ? "" : `background:${BAND_COLORS[i][1]};color:${bandInk(BAND_COLORS[i][1])}`;
+    return `<button type="button" class="band-seg ${on ? "on" : ""} ${i === null ? "empty" : ""}" data-band="${b}" style="${bg}"><small>${t(pos)}</small><b>${i === null ? "+" : t(BAND_COLORS[i][0])}</b></button>`;
+  }).join("")}</div>
+  <div class="band-hint">${t("Touche une bande, puis choisis sa couleur")}</div>
+  <div class="band-palette" id="bandPalette">${BAND_COLORS.map((c, i) => `<button type="button" class="pal-btn ${customBands[customActive] === i ? "active" : ""}" data-i="${i}" style="--sw:${c[1]};--ink:${bandInk(c[1])}" aria-label="${t(c[0])}" title="${t(c[0])}"><span>✓</span></button>`).join("")}</div>
+  ${customBands.some(i => i !== null) ? `<button type="button" class="band-reset" id="bandReset">${t("Effacer les couleurs")}</button>` : ""}`;
+}
 function customBoxHtml(p) {
   return `<div class="custom-box" id="customBox">
     <div class="custom-title">${t("Personnalise ton haut")} <span class="opt-tag">${t("Personnalisable")}</span></div>
     <label class="opt-label" for="customNote">${t(p.custom.label)}</label>
     <input id="customNote" class="custom-input" type="text" maxlength="80" value="${customNote.replace(/"/g, "&quot;")}" placeholder="${t(p.custom.placeholder)}">
-    <div class="custom-or">${t("ou choisis tes couleurs")}</div>
-    <div class="band-preview" id="bandPreview">${customBands.map(i => `<i style="background:${i === null ? "transparent" : BAND_COLORS[i][1]}"></i>`).join("")}</div>
-    ${BAND_POS.map((pos, b) => `<div class="band-row"><span class="band-label">${t(pos)}</span><div class="band-sw">
-      ${BAND_COLORS.map((c, i) => `<button type="button" class="band-btn ${customBands[b] === i ? "active" : ""}" data-band="${b}" data-i="${i}" style="--sw:${c[1]}" aria-label="${t(c[0])}" title="${t(c[0])}"></button>`).join("")}
-    </div></div>`).join("")}
+    <div class="custom-or"><span>${t("ou choisis tes couleurs")}</span></div>
+    <div id="bandsWrap">${bandsInner()}</div>
   </div>`;
 }
 function customNoteValue(p) {
@@ -298,7 +310,7 @@ function openProduct(id) {
   selectedSize = p.sizes[0];
   if (!(window._keepColor)) selectedColor = 0;
   modalQty = 1;
-  if (currentModalId !== id) { customNote = ""; customBands = [null, null, null]; }
+  if (currentModalId !== id) { customNote = ""; customBands = [null, null, null]; customActive = 0; }
   currentModalId = id;
   const tr = pTr(p);
   document.getElementById("modalContent").innerHTML = `
@@ -360,13 +372,19 @@ function openProduct(id) {
   });
   const cbox = document.getElementById("customBox");
   if (cbox) {
+    const redraw = () => { document.getElementById("bandsWrap").innerHTML = bandsInner(); };
     cbox.addEventListener("click", e => {
-      const bt = e.target.closest(".band-btn");
-      if (!bt) return;
-      const b = +bt.dataset.band, i = +bt.dataset.i;
-      customBands[b] = customBands[b] === i ? null : i;
-      cbox.querySelectorAll(`.band-btn[data-band="${b}"]`).forEach(x => x.classList.toggle("active", +x.dataset.i === customBands[b]));
-      document.querySelectorAll("#bandPreview i").forEach((el, k) => el.style.background = customBands[k] === null ? "transparent" : BAND_COLORS[customBands[k]][1]);
+      const seg = e.target.closest(".band-seg");
+      if (seg) { customActive = +seg.dataset.band; redraw(); return; }
+      const pb = e.target.closest(".pal-btn");
+      if (pb) {
+        const i = +pb.dataset.i;
+        customBands[customActive] = i;
+        const nextEmpty = customBands.findIndex(x => x === null);
+        if (nextEmpty !== -1) customActive = nextEmpty;
+        redraw(); return;
+      }
+      if (e.target.closest("#bandReset")) { customBands = [null, null, null]; customActive = 0; redraw(); }
     });
     document.getElementById("customNote").addEventListener("input", e => { customNote = e.target.value; });
   }
