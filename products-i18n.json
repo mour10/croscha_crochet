@@ -59,16 +59,6 @@
    "desc": "Lange gehaakte jurk in smaragdgroen, met een cut-out in de taille, split opzij en verstelbare koorden."
   }
  },
- "18": {
-  "en": {
-   "name": "Blue Riviera Set",
-   "desc": "Two-tone bandeau top in blue gradient with black shorts, central lacing and waist ties."
-  },
-  "nl": {
-   "name": "Blauwe Riviera Set",
-   "desc": "Tweekleurige bandeautop in blauw verloop met zwarte short, veters aan de voorkant en strikkoorden in de taille."
-  }
- },
  "19": {
   "en": {
    "name": "Cape Verde Sailor Set",
@@ -99,16 +89,6 @@
    "desc": "Tote bag van gehaakt netwerk in ecru, versterkte hengsels en een met de hand genaaid signatuurlabel."
   }
  },
- "24": {
-  "en": {
-   "name": "Fuchsia Set",
-   "desc": "Teal crop top and fuchsia midi skirt, with ties at the neck."
-  },
-  "nl": {
-   "name": "Fuchsia Set",
-   "desc": "Eendenblauwe crop top en fuchsia midirok, met strikkoorden in de nek."
-  }
- },
  "25": {
   "en": {
    "name": "Carnival Set",
@@ -127,36 +107,6 @@
   "nl": {
    "name": "Mosterd Set met Ruches",
    "desc": "Mosterdkleurige bandeautop en short met contrasterende witte ruches."
-  }
- },
- "28": {
-  "en": {
-   "name": "Scalloped Olive Shorts",
-   "desc": "Olive green crocheted shorts with an ecru scalloped edge and beaded ties."
-  },
-  "nl": {
-   "name": "Olijfgroene Short met Schulprand",
-   "desc": "Gehaakte short in olijfgroen met ecru geschulpte rand en koorden met kralen."
-  }
- },
- "29": {
-  "en": {
-   "name": "Ecru Trim Shorts",
-   "desc": "Ecru crocheted shorts with an orange trim along the edges and matching ties."
-  },
-  "nl": {
-   "name": "Ecru Short met Biesje",
-   "desc": "Gehaakte short in ecru met oranje biesje langs de randen en bijpassende koorden."
-  }
- },
- "30": {
-  "en": {
-   "name": "Striped Mauve Shorts",
-   "desc": "Crocheted shorts in mauve and ecru stripes, high waist with ties."
-  },
-  "nl": {
-   "name": "Gestreepte Mauve Short",
-   "desc": "Gehaakte short met mauve en ecru strepen, hoge taille met koorden."
   }
  },
  "31": {
@@ -285,16 +235,6 @@
   "nl": {
    "name": "Roze & Blauwe Hartjes Bikini",
    "desc": "Gehaakte bikini met roze en hemelsblauwe hartjesringen en een slipje met gekruiste bandjes en koordjes. Bijpassende bucket hat met ruches inbegrepen."
-  }
- },
- "55": {
-  "en": {
-   "name": "Fuchsia & Sky Heart Bikini",
-   "desc": "Fuchsia crocheted triangle bikini with a sky-blue heart motif, matching sarong with fuchsia and sky-blue ruffles."
-  },
-  "nl": {
-   "name": "Fuchsia & Hemelsblauwe Hartjes Bikini",
-   "desc": "Fuchsia gehaakte driehoeksbikini met hemelsblauw hartmotief, bijpassende pareo met fuchsia en hemelsblauwe ruches."
   }
  },
  "57": {
