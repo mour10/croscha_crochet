@@ -93,25 +93,6 @@
     "availability": "commande"
   },
   {
-    "id": 17,
-    "cat": "robe",
-    "name": "Robe Émeraude",
-    "price": 95,
-    "tones": [
-      "#3C4A31",
-      "#5C6B45"
-    ],
-    "img": "images/product-08.jpg",
-    "desc": "Robe longue crochetée verte émeraude, découpe cut-out à la taille, fente latérale et liens ajustables.",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
-    ],
-    "availability": "commande"
-  },
-  {
     "id": 20,
     "cat": "sac",
     "name": "Sac Tote Cacao",
@@ -744,7 +725,11 @@
       "L"
     ],
     "img": "images/product-83.jpg",
-    "availability": "commande"
+    "availability": "commande",
+    "imgs": [
+      "images/product-83.jpg",
+      "images/product-08.jpg"
+    ]
   },
   {
     "id": 84,
