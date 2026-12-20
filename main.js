@@ -13,7 +13,7 @@ const iconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 const labelFor = (cat) => t({
   haut: "Haut", robe: "Robe", jupe: "Jupe", bonnet: "Bonnet",
-  bikini: "Bikini", sac: "Sac", ensemble: "Ensemble", short: "Short & pantalon",
+  bikini: "Bikini", sac: "Sac", ensemble: "Ensemble", short: "Short & pantalon", drapeau: "Drapeau",
 }[cat] || cat);
 
 function availBadgeHtml(p) {
@@ -41,6 +41,7 @@ let products = [];
 let currentFilter = "tout";
 let selectedSize = null;
 let selectedColor = 0;
+let customNote = "";
 function hasColors(p) { return p.colors && p.colors.length > 1; }
 function colorImgs(p, i) { const c = p.colors && p.colors[i]; return c ? (c.imgs && c.imgs.length ? c.imgs : [c.img]) : null; }
 let modalQty = 1;
@@ -267,6 +268,7 @@ function openProduct(id) {
   selectedSize = p.sizes[0];
   if (!(window._keepColor)) selectedColor = 0;
   modalQty = 1;
+  if (currentModalId !== id) customNote = "";
   currentModalId = id;
   const tr = pTr(p);
   document.getElementById("modalContent").innerHTML = `
@@ -297,6 +299,10 @@ function openProduct(id) {
         <div class="colors" id="colorRow">
           ${p.colors.map((c, i) => `<button type="button" class="color-btn ${i === selectedColor ? 'active' : ''}" data-color="${i}" style="--sw:${c.hex}" aria-label="${cTr(p, i)}"></button>`).join("")}
         </div>
+      </div>` : ""}
+      ${p.custom ? `<div class="modal-buy-custom">
+        <label class="opt-label" for="customNote">${t(p.custom.label)} <span class="opt-tag">${t("Personnalisable")}</span></label>
+        <input id="customNote" class="custom-input" type="text" maxlength="80" value="${customNote.replace(/"/g, "&quot;")}" placeholder="${t(p.custom.placeholder)}">
       </div>` : ""}
       <div class="modal-buy-row">
         <div class="modal-buy-sizes">
@@ -354,6 +360,7 @@ function changeModalQty(delta) {
 function quickAdd(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
+  if (p.custom) { openProduct(id); return; }
   selectedSize = p.sizes[0];
   selectedColor = 0;
   addToCart(id, 1, true);
@@ -364,9 +371,16 @@ function addToCart(id, qty, silent) {
   qty = qty || modalQty;
   const size = selectedSize;
   const color = hasColors(p) ? selectedColor : null;
-  const existing = cart.find(c => c.id === id && c.size === size && (c.color ?? null) === color);
+  let note = "";
+  if (p.custom) {
+    const inp = document.getElementById("customNote");
+    note = ((inp && inp.value) || customNote || "").trim();
+    if (!note) { showToast(t("Indique le drapeau souhaité")); if (inp) inp.focus(); return; }
+    customNote = note;
+  }
+  const existing = cart.find(c => c.id === id && c.size === size && (c.color ?? null) === color && (c.note || "") === note);
   if (existing) { existing.qty += qty; }
-  else { cart.push({ ...p, size, color, qty, ...(color !== null ? { img: colorImgs(p, color)[0] } : {}) }); }
+  else { cart.push({ ...p, size, color, note, qty, ...(color !== null ? { img: colorImgs(p, color)[0] } : {}) }); }
   saveCart();
   updateCartCount();
   renderDrawer();
@@ -407,7 +421,7 @@ function renderDrawer() {
       <div class="di-media" style="--tone1:${c.tones[0]};--tone2:${c.tones[1]}">${c.img ? `<img src="${c.img}" alt="${pTr(c).name}" class="media-img">` : iconSVG}</div>
       <div class="di-info">
         <div class="di-name">${pTr(c).name}</div>
-        <div class="di-meta">${c.color != null ? cTr(c, c.color) + " · " : ""}${t("Taille")} ${sizeLabel(c.size)}</div>
+        <div class="di-meta">${c.color != null ? cTr(c, c.color) + " · " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? " · " + t("Drapeau") + " : " + escapeHtmlToast(c.note) : ""}</div>
         <div class="di-row">
           <div class="qty">
             <button onclick="changeQty(${i},-1)">−</button>
@@ -430,7 +444,7 @@ function renderDrawer() {
    Le client n'a plus qu'à appuyer sur « Envoyer ». */
 function waMessage() {
   const eur = (n) => fmtEur(n);
-  const lines = cart.map(c => `• ${pTr(c).name} (${c.color != null ? cTr(c, c.color) + ", " : ""}${t("Taille")} ${sizeLabel(c.size)}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
+  const lines = cart.map(c => `• ${pTr(c).name} (${c.color != null ? cTr(c, c.color) + ", " : ""}${t("Taille")} ${sizeLabel(c.size)}${c.note ? ", " + t("Drapeau") + " : " + c.note : ""}) × ${c.qty} — ${eur(c.price * c.qty)}${c.availability === "commande" ? " [" + t("Sur commande") + "]" : ""}`);
   const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
   return [
     t("Bonjour Croscha Crochet 👋 Je souhaite passer commande :"), "",

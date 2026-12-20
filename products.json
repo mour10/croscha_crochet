@@ -413,22 +413,26 @@
   },
   {
     "id": 42,
-    "cat": "haut",
-    "name": "Haut pays tricolore \"Senegal\"",
+    "cat": "drapeau",
+    "name": "Haut Drapeau Personnalisable",
     "price": 60,
     "tones": [
       "#C4262B",
       "#D9A526"
     ],
     "img": "images/product-33.jpg",
-    "desc": "Haut crocheté asymétrique une épaule, blocs de couleurs rouge, jaune et vert, fleur appliquée et liens à nouer.",
+    "desc": "Haut crocheté asymétrique une épaule aux couleurs du drapeau de ton choix : blocs de couleurs, fleur appliquée et liens à nouer. Indique le pays (ou le drapeau) souhaité au moment de commander. Modèle présenté : Sénégal.",
     "sizes": [
       "XS",
       "S",
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande",
+    "custom": {
+      "label": "Drapeau souhaité",
+      "placeholder": "Ex : Sénégal, Mali, Côte d'Ivoire…"
+    }
   },
   {
     "id": 43,
