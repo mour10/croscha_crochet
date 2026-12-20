@@ -430,6 +430,8 @@ function openProduct(id) {
     selectedOpts[+row.dataset.opt] = +b.dataset.i;
     row.querySelectorAll(".opt-btn").forEach(x => x.classList.toggle("active", x === b));
     if (p.options.some(o => o.imgs)) document.getElementById("galWrap").innerHTML = galleryHtml(p);
+    const at = p.options[+row.dataset.opt].at, tr = document.getElementById("galTrack");
+    if (at && tr) tr.scrollTo({ left: (at[+b.dataset.i] || 0) * tr.clientWidth, behavior: "smooth" });
   }));
   const cr = document.getElementById("colorRow");
   if (cr) cr.addEventListener("click", e => {

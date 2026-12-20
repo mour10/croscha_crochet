@@ -818,20 +818,16 @@
           "Jupe",
           "Short"
         ],
-        "imgs": [
-          [
-            "images/product-84.jpg",
-            "images/product-84b.jpg"
-          ],
-          [
-            "images/product-84c.jpg"
-          ]
+        "at": [
+          0,
+          2
         ]
       }
     ],
     "imgs": [
       "images/product-84.jpg",
-      "images/product-84b.jpg"
+      "images/product-84b.jpg",
+      "images/product-84c.jpg"
     ]
   }
 ]
