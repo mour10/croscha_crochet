@@ -13,7 +13,7 @@
     "sizes": [
       "Unique"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 12,
@@ -48,7 +48,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 14,
@@ -67,7 +67,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 16,
@@ -86,7 +86,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 17,
@@ -140,7 +140,7 @@
     "sizes": [
       "Unique"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 21,
@@ -156,7 +156,7 @@
     "sizes": [
       "Unique"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 25,
@@ -209,7 +209,7 @@
     "sizes": [
       "Unique"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 33,
@@ -227,7 +227,7 @@
       "S",
       "M"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 37,
@@ -246,7 +246,7 @@
       "M",
       "L"
     ],
-    "availability": "stock",
+    "availability": "commande",
     "colors": [
       {
         "key": "kaki",
@@ -314,7 +314,7 @@
       "S",
       "M"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 42,
@@ -388,7 +388,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 52,
@@ -406,7 +406,7 @@
       "S",
       "M"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 53,
@@ -424,7 +424,7 @@
       "S",
       "M"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 57,
@@ -511,7 +511,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 66,
@@ -534,7 +534,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 67,
@@ -553,7 +553,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 68,
@@ -607,7 +607,7 @@
       "S",
       "M"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 73,
@@ -625,7 +625,7 @@
       "S",
       "M"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 74,
@@ -644,7 +644,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 75,
@@ -662,7 +662,7 @@
       "M"
     ],
     "img": "images/product-69.jpg",
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 76,
@@ -681,7 +681,7 @@
       "L"
     ],
     "img": "images/product-70.jpg",
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 77,
@@ -699,7 +699,7 @@
       "M"
     ],
     "img": "images/product-71.jpg",
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 78,
@@ -718,7 +718,7 @@
       "L"
     ],
     "img": "images/product-72.jpg",
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 79,
@@ -736,7 +736,7 @@
       "M"
     ],
     "img": "images/product-73.jpg",
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 80,
@@ -755,7 +755,7 @@
       "M",
       "L"
     ],
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 82,
@@ -773,7 +773,7 @@
       "M"
     ],
     "img": "images/product-82.jpg",
-    "availability": "stock"
+    "availability": "commande"
   },
   {
     "id": 83,
