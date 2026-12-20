@@ -557,7 +557,7 @@
     "id": 61,
     "cat": "bonnet",
     "name": "Bonnet Oreilles Soleil",
-    "price": 34,
+    "price": 40,
     "tones": [
       "#E8C21B",
       "#C9791E"
@@ -800,7 +800,7 @@
     "id": 78,
     "cat": "short",
     "name": "Pantalon Large Rayé Caramel",
-    "price": 60,
+    "price": 120,
     "tones": [
       "#B8761B",
       "#3B2418"
@@ -837,7 +837,7 @@
     "id": 80,
     "cat": "short",
     "name": "Short Cycliste Blanc Liseré Rose",
-    "price": 50,
+    "price": 60,
     "tones": [
       "#F5F1EA",
       "#E0357F"
