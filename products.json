@@ -829,5 +829,23 @@
       "images/product-84b.jpg",
       "images/product-84c.jpg"
     ]
+  },
+  {
+    "id": 85,
+    "cat": "ensemble",
+    "name": "Ensemble Marine Rayé Fleurs Jaunes",
+    "price": 75,
+    "tones": [
+      "#1F2A5C",
+      "#F3EDE2"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main : bandeau et short taille haute en maille bleu marine, rayures écrues et rouges, petites fleurs jaunes en relief sur le haut. Lacet croisé à la taille.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-85.jpg",
+    "availability": "commande"
   }
 ]

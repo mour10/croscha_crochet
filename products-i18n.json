@@ -1,450 +1,460 @@
 {
- "11": {
-  "en": {
-   "name": "Rosée Tote Bag",
-   "desc": "Crocheted cotton tote bag in powder pink and ivory stripes, reinforced handles and a hand-sewn signature label."
+  "11": {
+    "en": {
+      "name": "Rosée Tote Bag",
+      "desc": "Crocheted cotton tote bag in powder pink and ivory stripes, reinforced handles and a hand-sewn signature label."
+    },
+    "nl": {
+      "name": "Rosée Tote Bag",
+      "desc": "Tote bag van gehaakt katoen met poederroze en ivoorkleurige strepen, versterkte hengsels en een met de hand genaaid signatuurlabel."
+    }
   },
-  "nl": {
-   "name": "Rosée Tote Bag",
-   "desc": "Tote bag van gehaakt katoen met poederroze en ivoorkleurige strepen, versterkte hengsels en een met de hand genaaid signatuurlabel."
-  }
- },
- "12": {
-  "en": {
-   "name": "Pastel Flower Bucket Hat",
-   "desc": "Crochet bucket hat in pastel pink and ivory stripes, decorated with a hand-crocheted flower. Soft brim, unisex fit."
+  "12": {
+    "en": {
+      "name": "Pastel Flower Bucket Hat",
+      "desc": "Crochet bucket hat in pastel pink and ivory stripes, decorated with a hand-crocheted flower. Soft brim, unisex fit."
+    },
+    "nl": {
+      "name": "Pastelbloem Bucket Hat",
+      "desc": "Gehaakte bucket hat met pastelroze en ivoorkleurige strepen, versierd met een met de hand gehaakte bloem. Zachte rand, unisex pasvorm."
+    }
   },
-  "nl": {
-   "name": "Pastelbloem Bucket Hat",
-   "desc": "Gehaakte bucket hat met pastelroze en ivoorkleurige strepen, versierd met een met de hand gehaakte bloem. Zachte rand, unisex pasvorm."
-  }
- },
- "13": {
-  "en": {
-   "name": "Striped Sage Skirt",
-   "desc": "Crocheted skirt in off-white and olive green stripes, orange scalloped edging and side ties."
+  "13": {
+    "en": {
+      "name": "Striped Sage Skirt",
+      "desc": "Crocheted skirt in off-white and olive green stripes, orange scalloped edging and side ties."
+    },
+    "nl": {
+      "name": "Gestreepte Saliegroene Rok",
+      "desc": "Gehaakte rok met gebroken witte en olijfgroene strepen, oranje geschulpte rand en strikkoorden opzij."
+    }
   },
-  "nl": {
-   "name": "Gestreepte Saliegroene Rok",
-   "desc": "Gehaakte rok met gebroken witte en olijfgroene strepen, oranje geschulpte rand en strikkoorden opzij."
-  }
- },
- "14": {
-  "en": {
-   "name": "Openwork Halter Top",
-   "desc": "Openwork crochet halter top with ties at the neck and back. Available in ecru, chocolate and pink."
+  "14": {
+    "en": {
+      "name": "Openwork Halter Top",
+      "desc": "Openwork crochet halter top with ties at the neck and back. Available in ecru, chocolate and pink."
+    },
+    "nl": {
+      "name": "Opengewerkte Halter Top",
+      "desc": "Opengewerkte gehaakte halter top met strikkoorden in de nek en op de rug. Verkrijgbaar in ecru, chocolade en roze."
+    }
   },
-  "nl": {
-   "name": "Opengewerkte Halter Top",
-   "desc": "Opengewerkte gehaakte halter top met strikkoorden in de nek en op de rug. Verkrijgbaar in ecru, chocolade en roze."
-  }
- },
- "16": {
-  "en": {
-   "name": "Terra Set",
-   "desc": "Two-piece bikini set in a terracotta-to-beige gradient, with ruffle trims and wooden beads. Matching ruffled beanie included."
+  "16": {
+    "en": {
+      "name": "Terra Set",
+      "desc": "Two-piece bikini set in a terracotta-to-beige gradient, with ruffle trims and wooden beads. Matching ruffled beanie included."
+    },
+    "nl": {
+      "name": "Terra Set",
+      "desc": "Tweedelige bikiniset in een verloop van terracotta naar beige, met ruches en houten kralen. Bijpassende muts met ruches inbegrepen."
+    }
   },
-  "nl": {
-   "name": "Terra Set",
-   "desc": "Tweedelige bikiniset in een verloop van terracotta naar beige, met ruches en houten kralen. Bijpassende muts met ruches inbegrepen."
-  }
- },
- "17": {
-  "en": {
-   "name": "Emerald Dress",
-   "desc": "Long crocheted dress in emerald green, with a cut-out at the waist, side slit and adjustable ties."
+  "17": {
+    "en": {
+      "name": "Emerald Dress",
+      "desc": "Long crocheted dress in emerald green, with a cut-out at the waist, side slit and adjustable ties."
+    },
+    "nl": {
+      "name": "Smaragd Jurk",
+      "desc": "Lange gehaakte jurk in smaragdgroen, met een cut-out in de taille, split opzij en verstelbare koorden."
+    }
   },
-  "nl": {
-   "name": "Smaragd Jurk",
-   "desc": "Lange gehaakte jurk in smaragdgroen, met een cut-out in de taille, split opzij en verstelbare koorden."
-  }
- },
- "19": {
-  "en": {
-   "name": "Cape Verde Sailor Set",
-   "desc": "Navy, white and red bandeau top with yellow flowers and matching striped shorts."
+  "19": {
+    "en": {
+      "name": "Cape Verde Sailor Set",
+      "desc": "Navy, white and red bandeau top with yellow flowers and matching striped shorts."
+    },
+    "nl": {
+      "name": "Kaapverdië Matrozenset",
+      "desc": "Bandeautop in marineblauw, wit en rood met gele bloemen en bijpassende gestreepte short."
+    }
   },
-  "nl": {
-   "name": "Kaapverdië Matrozenset",
-   "desc": "Bandeautop in marineblauw, wit en rood met gele bloemen en bijpassende gestreepte short."
-  }
- },
- "20": {
-  "en": {
-   "name": "Cocoa Tote Bag",
-   "desc": "Tote bag in cocoa-brown crocheted mesh, reinforced handles and a hand-sewn signature label."
+  "20": {
+    "en": {
+      "name": "Cocoa Tote Bag",
+      "desc": "Tote bag in cocoa-brown crocheted mesh, reinforced handles and a hand-sewn signature label."
+    },
+    "nl": {
+      "name": "Cacao Tote Bag",
+      "desc": "Tote bag van gehaakt netwerk in cacaobruin, versterkte hengsels en een met de hand genaaid signatuurlabel."
+    }
   },
-  "nl": {
-   "name": "Cacao Tote Bag",
-   "desc": "Tote bag van gehaakt netwerk in cacaobruin, versterkte hengsels en een met de hand genaaid signatuurlabel."
-  }
- },
- "21": {
-  "en": {
-   "name": "Ivory Tote Bag",
-   "desc": "Tote bag in ecru crocheted mesh, reinforced handles and a hand-sewn signature label."
+  "21": {
+    "en": {
+      "name": "Ivory Tote Bag",
+      "desc": "Tote bag in ecru crocheted mesh, reinforced handles and a hand-sewn signature label."
+    },
+    "nl": {
+      "name": "Ivoor Tote Bag",
+      "desc": "Tote bag van gehaakt netwerk in ecru, versterkte hengsels en een met de hand genaaid signatuurlabel."
+    }
   },
-  "nl": {
-   "name": "Ivoor Tote Bag",
-   "desc": "Tote bag van gehaakt netwerk in ecru, versterkte hengsels en een met de hand genaaid signatuurlabel."
-  }
- },
- "25": {
-  "en": {
-   "name": "Carnival Set",
-   "desc": "Multicolour triangle bikini top with a matching striped wrap skirt, tied at the waist."
+  "25": {
+    "en": {
+      "name": "Carnival Set",
+      "desc": "Multicolour triangle bikini top with a matching striped wrap skirt, tied at the waist."
+    },
+    "nl": {
+      "name": "Carnaval Set",
+      "desc": "Veelkleurige driehoekige bikinitop met bijpassende gestreepte wikkelrok, vast te knopen in de taille."
+    }
   },
-  "nl": {
-   "name": "Carnaval Set",
-   "desc": "Veelkleurige driehoekige bikinitop met bijpassende gestreepte wikkelrok, vast te knopen in de taille."
-  }
- },
- "27": {
-  "en": {
-   "name": "Ruffled Mustard Set",
-   "desc": "Mustard bandeau top and shorts with contrasting white ruffle edges."
+  "27": {
+    "en": {
+      "name": "Ruffled Mustard Set",
+      "desc": "Mustard bandeau top and shorts with contrasting white ruffle edges."
+    },
+    "nl": {
+      "name": "Mosterd Set met Ruches",
+      "desc": "Mosterdkleurige bandeautop en short met contrasterende witte ruches."
+    }
   },
-  "nl": {
-   "name": "Mosterd Set met Ruches",
-   "desc": "Mosterdkleurige bandeautop en short met contrasterende witte ruches."
-  }
- },
- "31": {
-  "en": {
-   "name": "Natural Tote Bag",
-   "desc": "Tote bag in ecru crocheted mesh with long handles, perfect for the beach or the market."
+  "31": {
+    "en": {
+      "name": "Natural Tote Bag",
+      "desc": "Tote bag in ecru crocheted mesh with long handles, perfect for the beach or the market."
+    },
+    "nl": {
+      "name": "Naturel Tote Bag",
+      "desc": "Tote bag van gehaakt netwerk in ecru met lange hengsels, ideaal voor het strand of de markt."
+    }
   },
-  "nl": {
-   "name": "Naturel Tote Bag",
-   "desc": "Tote bag van gehaakt netwerk in ecru met lange hengsels, ideaal voor het strand of de markt."
-  }
- },
- "33": {
-  "en": {
-   "name": "Coral Gradient Bolero",
-   "desc": "Asymmetric one-shoulder top in a pink-to-coral gradient, with adjustable side ties."
+  "33": {
+    "en": {
+      "name": "Coral Gradient Bolero",
+      "desc": "Asymmetric one-shoulder top in a pink-to-coral gradient, with adjustable side ties."
+    },
+    "nl": {
+      "name": "Koraal Verloop Bolero",
+      "desc": "Asymmetrische top met één schouder in een verloop van roze naar koraal, met verstelbare koorden opzij."
+    }
   },
-  "nl": {
-   "name": "Koraal Verloop Bolero",
-   "desc": "Asymmetrische top met één schouder in een verloop van roze naar koraal, met verstelbare koorden opzij."
-  }
- },
- "37": {
-  "en": {
-   "name": "Scalloped Trim Shorts",
-   "desc": "Hand-crocheted shorts with a scalloped edge at the waist and hem and ties at the sides. Available in khaki with orange trim or periwinkle blue with lemon trim.",
-   "colors": [
-    "Khaki & orange",
-    "Blue & lemon"
-   ]
+  "37": {
+    "en": {
+      "name": "Scalloped Trim Shorts",
+      "desc": "Hand-crocheted shorts with a scalloped edge at the waist and hem and ties at the sides. Available in khaki with orange trim or periwinkle blue with lemon trim.",
+      "colors": [
+        "Khaki & orange",
+        "Blue & lemon"
+      ]
+    },
+    "nl": {
+      "name": "Short met Geschulpt Biesje",
+      "desc": "Met de hand gehaakte short met geschulpte rand aan taille en zoom en koorden opzij. Verkrijgbaar in kaki met oranje biesje of korenbloemblauw met citroengeel biesje.",
+      "colors": [
+        "Kaki & oranje",
+        "Blauw & citroen"
+      ]
+    }
   },
-  "nl": {
-   "name": "Short met Geschulpt Biesje",
-   "desc": "Met de hand gehaakte short met geschulpte rand aan taille en zoom en koorden opzij. Verkrijgbaar in kaki met oranje biesje of korenbloemblauw met citroengeel biesje.",
-   "colors": [
-    "Kaki & oranje",
-    "Blauw & citroen"
-   ]
-  }
- },
- "38": {
-  "en": {
-   "name": "Blue Captain Set",
-   "desc": "Cut-out bodysuit and wide mesh trousers, navy, white and red stripes."
+  "38": {
+    "en": {
+      "name": "Blue Captain Set",
+      "desc": "Cut-out bodysuit and wide mesh trousers, navy, white and red stripes."
+    },
+    "nl": {
+      "name": "Blauwe Kapitein Set",
+      "desc": "Body met cut-out en wijde broek van netwerk, strepen in marineblauw, wit en rood."
+    }
   },
-  "nl": {
-   "name": "Blauwe Kapitein Set",
-   "desc": "Body met cut-out en wijde broek van netwerk, strepen in marineblauw, wit en rood."
-  }
- },
- "39": {
-  "en": {
-   "name": "Fuchsia Flowers Set",
-   "desc": "Fuchsia bandeau top and shorts with blue crocheted flowers, tied at the waist."
+  "39": {
+    "en": {
+      "name": "Fuchsia Flowers Set",
+      "desc": "Fuchsia bandeau top and shorts with blue crocheted flowers, tied at the waist."
+    },
+    "nl": {
+      "name": "Fuchsia Bloemen Set",
+      "desc": "Fuchsia bandeautop en short met blauwe gehaakte bloemen, vast te knopen in de taille."
+    }
   },
-  "nl": {
-   "name": "Fuchsia Bloemen Set",
-   "desc": "Fuchsia bandeautop en short met blauwe gehaakte bloemen, vast te knopen in de taille."
-  }
- },
- "40": {
-  "en": {
-   "name": "Tricolour Star Bikini",
-   "desc": "Tricolour triangle bikini in green, white and red with a golden star, sky-blue strap with a matching heart, wrap bottoms."
+  "40": {
+    "en": {
+      "name": "Tricolour Star Bikini",
+      "desc": "Tricolour triangle bikini in green, white and red with a golden star, sky-blue strap with a matching heart, wrap bottoms."
+    },
+    "nl": {
+      "name": "Driekleuren Ster Bikini",
+      "desc": "Driekleurige driehoeksbikini in groen, wit en rood met een gouden ster en een hemelsblauw bandje met bijpassend hartje. Wikkelslipje."
+    }
   },
-  "nl": {
-   "name": "Driekleuren Ster Bikini",
-   "desc": "Driekleurige driehoeksbikini in groen, wit en rood met een gouden ster en een hemelsblauw bandje met bijpassend hartje. Wikkelslipje."
-  }
- },
- "42": {
-  "en": {
-   "name": "Custom Flag Top",
-   "desc": "Asymmetric one-shoulder crocheted top in the colours of the flag of your choice: colour blocks, an appliquéd flower and ties. Tell us the country (or flag) you want when you order. Pictured: Senegal."
+  "42": {
+    "en": {
+      "name": "Custom Flag Top",
+      "desc": "Asymmetric one-shoulder crocheted top in the colours of the flag of your choice: colour blocks, an appliquéd flower and ties. Tell us the country (or flag) you want when you order. Pictured: Senegal."
+    },
+    "nl": {
+      "name": "Top met Eigen Vlag",
+      "desc": "Asymmetrische gehaakte top met één schouder in de kleuren van de vlag van jouw keuze: kleurblokken, een opgenaaide bloem en koorden. Geef bij je bestelling aan welk land (of welke vlag) je wilt. Op de foto: Senegal."
+    }
   },
-  "nl": {
-   "name": "Top met Eigen Vlag",
-   "desc": "Asymmetrische gehaakte top met één schouder in de kleuren van de vlag van jouw keuze: kleurblokken, een opgenaaide bloem en koorden. Geef bij je bestelling aan welk land (of welke vlag) je wilt. Op de foto: Senegal."
-  }
- },
- "43": {
-  "en": {
-   "name": "Pink Striped Beanie",
-   "desc": "Crocheted beanie in two-tone pink and fuchsia stripes, with a sewn-on signature label."
+  "43": {
+    "en": {
+      "name": "Pink Striped Beanie",
+      "desc": "Crocheted beanie in two-tone pink and fuchsia stripes, with a sewn-on signature label."
+    },
+    "nl": {
+      "name": "Roze Gestreepte Muts",
+      "desc": "Gehaakte muts met tweekleurige roze en fuchsia strepen, met een opgenaaid signatuurlabel."
+    }
   },
-  "nl": {
-   "name": "Roze Gestreepte Muts",
-   "desc": "Gehaakte muts met tweekleurige roze en fuchsia strepen, met een opgenaaid signatuurlabel."
-  }
- },
- "44": {
-  "en": {
-   "name": "Chocolate Striped Beanie",
-   "desc": "Crocheted beanie in chocolate brown and ecru stripes."
+  "44": {
+    "en": {
+      "name": "Chocolate Striped Beanie",
+      "desc": "Crocheted beanie in chocolate brown and ecru stripes."
+    },
+    "nl": {
+      "name": "Chocolade Gestreepte Muts",
+      "desc": "Gehaakte muts met chocoladebruine en ecru strepen."
+    }
   },
-  "nl": {
-   "name": "Chocolade Gestreepte Muts",
-   "desc": "Gehaakte muts met chocoladebruine en ecru strepen."
-  }
- },
- "45": {
-  "en": {
-   "name": "Laced Sky Blue Skirt",
-   "desc": "Short crocheted skirt in sky blue, with a belt and braided black ties at the side."
+  "45": {
+    "en": {
+      "name": "Laced Sky Blue Skirt",
+      "desc": "Short crocheted skirt in sky blue, with a belt and braided black ties at the side."
+    },
+    "nl": {
+      "name": "Hemelsblauwe Rok met Veters",
+      "desc": "Korte gehaakte rok in hemelsblauw, met riem en gevlochten zwarte koorden opzij."
+    }
   },
-  "nl": {
-   "name": "Hemelsblauwe Rok met Veters",
-   "desc": "Korte gehaakte rok in hemelsblauw, met riem en gevlochten zwarte koorden opzij."
-  }
- },
- "52": {
-  "en": {
-   "name": "Laced Yellow Triangle Top",
-   "desc": "Sunshine-yellow crocheted triangle top, openwork lacing under the bust, ties at the neck and back."
+  "52": {
+    "en": {
+      "name": "Laced Yellow Triangle Top",
+      "desc": "Sunshine-yellow crocheted triangle top, openwork lacing under the bust, ties at the neck and back."
+    },
+    "nl": {
+      "name": "Gele Driehoektop met Veters",
+      "desc": "Zonnegele gehaakte driehoektop, opengewerkte veters onder de borst, strikkoorden in de nek en op de rug."
+    }
   },
-  "nl": {
-   "name": "Gele Driehoektop met Veters",
-   "desc": "Zonnegele gehaakte driehoektop, opengewerkte veters onder de borst, strikkoorden in de nek en op de rug."
-  }
- },
- "53": {
-  "en": {
-   "name": "Pink & Blue Heart Bikini",
-   "desc": "Crocheted bikini with pink and sky-blue heart rings, crossover bottoms with ties; matching ruffled bucket hat included."
+  "53": {
+    "en": {
+      "name": "Pink & Blue Heart Bikini",
+      "desc": "Crocheted bikini with pink and sky-blue heart rings, crossover bottoms with ties; matching ruffled bucket hat included."
+    },
+    "nl": {
+      "name": "Roze & Blauwe Hartjes Bikini",
+      "desc": "Gehaakte bikini met roze en hemelsblauwe hartjesringen en een slipje met gekruiste bandjes en koordjes. Bijpassende bucket hat met ruches inbegrepen."
+    }
   },
-  "nl": {
-   "name": "Roze & Blauwe Hartjes Bikini",
-   "desc": "Gehaakte bikini met roze en hemelsblauwe hartjesringen en een slipje met gekruiste bandjes en koordjes. Bijpassende bucket hat met ruches inbegrepen."
-  }
- },
- "57": {
-  "en": {
-   "name": "Fine Brown Striped Beanie",
-   "desc": "Crocheted beanie with fine brown and ecru stripes."
+  "57": {
+    "en": {
+      "name": "Fine Brown Striped Beanie",
+      "desc": "Crocheted beanie with fine brown and ecru stripes."
+    },
+    "nl": {
+      "name": "Muts met Fijne Bruine Strepen",
+      "desc": "Gehaakte muts met fijne bruine en ecru strepen."
+    }
   },
-  "nl": {
-   "name": "Muts met Fijne Bruine Strepen",
-   "desc": "Gehaakte muts met fijne bruine en ecru strepen."
-  }
- },
- "60": {
-  "en": {
-   "name": "Forest Green Ears Beanie",
-   "desc": "Crocheted beanie in fluffy wool with forest green and cream stripes and two little ears. Rolled brim, unisex fit."
+  "60": {
+    "en": {
+      "name": "Forest Green Ears Beanie",
+      "desc": "Crocheted beanie in fluffy wool with forest green and cream stripes and two little ears. Rolled brim, unisex fit."
+    },
+    "nl": {
+      "name": "Bosgroene Muts met Oortjes",
+      "desc": "Gehaakte muts van pluizige wol met bosgroene en crèmekleurige strepen en twee kleine oortjes. Omgeslagen rand, unisex pasvorm."
+    }
   },
-  "nl": {
-   "name": "Bosgroene Muts met Oortjes",
-   "desc": "Gehaakte muts van pluizige wol met bosgroene en crèmekleurige strepen en twee kleine oortjes. Omgeslagen rand, unisex pasvorm."
-  }
- },
- "61": {
-  "en": {
-   "name": "Sunshine Ears Beanie",
-   "desc": "Crocheted beanie in fluffy wool with lemon yellow and ochre stripes and two little ears. Rolled brim, unisex fit."
+  "61": {
+    "en": {
+      "name": "Sunshine Ears Beanie",
+      "desc": "Crocheted beanie in fluffy wool with lemon yellow and ochre stripes and two little ears. Rolled brim, unisex fit."
+    },
+    "nl": {
+      "name": "Zonnige Muts met Oortjes",
+      "desc": "Gehaakte muts van pluizige wol met citroengele en oker strepen en twee kleine oortjes. Omgeslagen rand, unisex pasvorm."
+    }
   },
-  "nl": {
-   "name": "Zonnige Muts met Oortjes",
-   "desc": "Gehaakte muts van pluizige wol met citroengele en oker strepen en twee kleine oortjes. Omgeslagen rand, unisex pasvorm."
-  }
- },
- "63": {
-  "en": {
-   "name": "Black Ribbed Beanie",
-   "desc": "Crocheted beanie in soft, fluffy wool, black rib stitch. Slightly rolled brim, unisex fit."
+  "63": {
+    "en": {
+      "name": "Black Ribbed Beanie",
+      "desc": "Crocheted beanie in soft, fluffy wool, black rib stitch. Slightly rolled brim, unisex fit."
+    },
+    "nl": {
+      "name": "Zwarte Geribde Muts",
+      "desc": "Gehaakte muts van zachte, pluizige wol, zwarte ribsteek. Licht omgeslagen rand, unisex pasvorm."
+    }
   },
-  "nl": {
-   "name": "Zwarte Geribde Muts",
-   "desc": "Gehaakte muts van zachte, pluizige wol, zwarte ribsteek. Licht omgeslagen rand, unisex pasvorm."
-  }
- },
- "65": {
-  "en": {
-   "name": "Black Ruffle Bustier Dress",
-   "desc": "Hand-crocheted bustier dress in black yarn, waist defined by a peplum ruffle and a ruffled hem. Back lacing to adjust the fit."
+  "65": {
+    "en": {
+      "name": "Black Ruffle Bustier Dress",
+      "desc": "Hand-crocheted bustier dress in black yarn, waist defined by a peplum ruffle and a ruffled hem. Back lacing to adjust the fit."
+    },
+    "nl": {
+      "name": "Zwarte Bustierjurk met Ruches",
+      "desc": "Met de hand gehaakte bustierjurk in zwart garen, taille benadrukt door een peplum met ruches en een zoom met ruches. Veters op de rug om de pasvorm aan te passen."
+    }
   },
-  "nl": {
-   "name": "Zwarte Bustierjurk met Ruches",
-   "desc": "Met de hand gehaakte bustierjurk in zwart garen, taille benadrukt door een peplum met ruches en een zoom met ruches. Veters op de rug om de pasvorm aan te passen."
-  }
- },
- "66": {
-  "en": {
-   "name": "Red & Blue Striped Pencil Skirt",
-   "desc": "Hand-crocheted pencil skirt with wide white and raspberry stripes, waist accented with small blue dots and a scalloped blue hem. Blue cord to accessorise."
+  "66": {
+    "en": {
+      "name": "Red & Blue Striped Pencil Skirt",
+      "desc": "Hand-crocheted pencil skirt with wide white and raspberry stripes, waist accented with small blue dots and a scalloped blue hem. Blue cord to accessorise."
+    },
+    "nl": {
+      "name": "Gestreepte Pencilrok Rood & Blauw",
+      "desc": "Met de hand gehaakte pencilrok met brede witte en frambozenkleurige strepen, taille benadrukt met kleine blauwe stippen en een geschulpte blauwe zoom. Blauw koord als accessoire."
+    }
   },
-  "nl": {
-   "name": "Gestreepte Pencilrok Rood & Blauw",
-   "desc": "Met de hand gehaakte pencilrok met brede witte en frambozenkleurige strepen, taille benadrukt met kleine blauwe stippen en een geschulpte blauwe zoom. Blauw koord als accessoire."
-  }
- },
- "67": {
-  "en": {
-   "name": "Suriname Ruffle Set",
-   "desc": "Hand-crocheted two-piece set: tie-back halter top with a small yellow flower and flared trousers with side ruffles. Green, white and red stripes."
+  "67": {
+    "en": {
+      "name": "Suriname Ruffle Set",
+      "desc": "Hand-crocheted two-piece set: tie-back halter top with a small yellow flower and flared trousers with side ruffles. Green, white and red stripes."
+    },
+    "nl": {
+      "name": "Suriname Set met Ruches",
+      "desc": "Met de hand gehaakte tweedelige set: halter top met strikkoorden op de rug en een klein geel bloemetje, en uitlopende broek met ruches opzij. Strepen in groen, wit en rood."
+    }
   },
-  "nl": {
-   "name": "Suriname Set met Ruches",
-   "desc": "Met de hand gehaakte tweedelige set: halter top met strikkoorden op de rug en een klein geel bloemetje, en uitlopende broek met ruches opzij. Strepen in groen, wit en rood."
-  }
- },
- "68": {
-  "en": {
-   "name": "Violet Mohair Beanie",
-   "desc": "Crocheted beanie in fluffy mohair, intense violet with a large white motif. Rolled brim, unisex fit, to wear alone or as a pair."
+  "68": {
+    "en": {
+      "name": "Violet Mohair Beanie",
+      "desc": "Crocheted beanie in fluffy mohair, intense violet with a large white motif. Rolled brim, unisex fit, to wear alone or as a pair."
+    },
+    "nl": {
+      "name": "Violette Mohair Muts",
+      "desc": "Gehaakte muts van pluizige mohair, intens violet met een groot wit motief. Omgeslagen rand, unisex pasvorm, om alleen of als duo te dragen."
+    }
   },
-  "nl": {
-   "name": "Violette Mohair Muts",
-   "desc": "Gehaakte muts van pluizige mohair, intens violet met een groot wit motief. Omgeslagen rand, unisex pasvorm, om alleen of als duo te dragen."
-  }
- },
- "69": {
-  "en": {
-   "name": "Pastel Stripes Beanie",
-   "desc": "Roomy hand-crocheted beanie, pastel pink, sky blue, yellow and caramel stripes on a cream background. Slouchy fit, unisex."
+  "69": {
+    "en": {
+      "name": "Pastel Stripes Beanie",
+      "desc": "Roomy hand-crocheted beanie, pastel pink, sky blue, yellow and caramel stripes on a cream background. Slouchy fit, unisex."
+    },
+    "nl": {
+      "name": "Pastelstrepen Muts",
+      "desc": "Ruime, met de hand gehaakte muts met strepen in pastelroze, hemelsblauw, geel en karamel op een crèmekleurige ondergrond. Relaxte pasvorm, unisex."
+    }
   },
-  "nl": {
-   "name": "Pastelstrepen Muts",
-   "desc": "Ruime, met de hand gehaakte muts met strepen in pastelroze, hemelsblauw, geel en karamel op een crèmekleurige ondergrond. Relaxte pasvorm, unisex."
-  }
- },
- "71": {
-  "en": {
-   "name": "Raspberry Striped Bikini",
-   "desc": "Hand-crocheted bikini set: tie-up triangle top and short openwork skirt, wide raspberry and pale pink stripes. Side tie on the skirt."
+  "71": {
+    "en": {
+      "name": "Raspberry Striped Bikini",
+      "desc": "Hand-crocheted bikini set: tie-up triangle top and short openwork skirt, wide raspberry and pale pink stripes. Side tie on the skirt."
+    },
+    "nl": {
+      "name": "Gestreepte Framboos Bikini",
+      "desc": "Met de hand gehaakte bikiniset: driehoekige top met strikkoorden en korte opengewerkte rok, brede strepen in framboos en lichtroze. Veter opzij op de rok."
+    }
   },
-  "nl": {
-   "name": "Gestreepte Framboos Bikini",
-   "desc": "Met de hand gehaakte bikiniset: driehoekige top met strikkoorden en korte opengewerkte rok, brede strepen in framboos en lichtroze. Veter opzij op de rok."
-  }
- },
- "73": {
-  "en": {
-   "name": "Chocolate & Pink Striped Set",
-   "desc": "Hand-crocheted two-piece set in thick stitch: chocolate bandeau top and short skirt with candy-pink stripes, finished with long ties."
+  "73": {
+    "en": {
+      "name": "Chocolate & Pink Striped Set",
+      "desc": "Hand-crocheted two-piece set in thick stitch: chocolate bandeau top and short skirt with candy-pink stripes, finished with long ties."
+    },
+    "nl": {
+      "name": "Chocolade Set met Roze Strepen",
+      "desc": "Met de hand gehaakte tweedelige set in dikke steek: chocoladebruine bandeautop en korte rok met snoeproze strepen, afgewerkt met lange koorden."
+    }
   },
-  "nl": {
-   "name": "Chocolade Set met Roze Strepen",
-   "desc": "Met de hand gehaakte tweedelige set in dikke steek: chocoladebruine bandeautop en korte rok met snoeproze strepen, afgewerkt met lange koorden."
-  }
- },
- "74": {
-  "en": {
-   "name": "Pink Open-Back Chain Dress",
-   "desc": "Short hand-crocheted dress in pink yarn, open-back halter neck, front cut-out decorated with fine golden chains. Fitted openwork stitch."
+  "74": {
+    "en": {
+      "name": "Pink Open-Back Chain Dress",
+      "desc": "Short hand-crocheted dress in pink yarn, open-back halter neck, front cut-out decorated with fine golden chains. Fitted openwork stitch."
+    },
+    "nl": {
+      "name": "Roze Open-rug Jurk met Kettinkjes",
+      "desc": "Korte, met de hand gehaakte jurk in roze garen met halternek en open rug. De uitsnede voor is versierd met fijne gouden kettinkjes. Nauwsluitende opengewerkte steek."
+    }
   },
-  "nl": {
-   "name": "Roze Open-rug Jurk met Kettinkjes",
-   "desc": "Korte, met de hand gehaakte jurk in roze garen met halternek en open rug. De uitsnede voor is versierd met fijne gouden kettinkjes. Nauwsluitende opengewerkte steek."
-  }
- },
- "75": {
-  "en": {
-   "name": "Olive & Lemon Set",
-   "desc": "Hand-crocheted two-piece set: front-tie halter top and long cycling shorts, olive green with lemon yellow accents and side ties."
+  "75": {
+    "en": {
+      "name": "Olive & Lemon Set",
+      "desc": "Hand-crocheted two-piece set: front-tie halter top and long cycling shorts, olive green with lemon yellow accents and side ties."
+    },
+    "nl": {
+      "name": "Olijf & Citroen Set",
+      "desc": "Met de hand gehaakte tweedelige set: halter top met strik voor en lange fietsbroek, olijfgroen met citroengele accenten en koorden opzij."
+    }
   },
-  "nl": {
-   "name": "Olijf & Citroen Set",
-   "desc": "Met de hand gehaakte tweedelige set: halter top met strik voor en lange fietsbroek, olijfgroen met citroengele accenten en koorden opzij."
-  }
- },
- "76": {
-  "en": {
-   "name": "Lilac Ruffle Dress",
-   "desc": "Short hand-crocheted dress in lilac with wide pink straps and a double pink and lilac ruffle at the hem. Fitted cut."
+  "76": {
+    "en": {
+      "name": "Lilac Ruffle Dress",
+      "desc": "Short hand-crocheted dress in lilac with wide pink straps and a double pink and lilac ruffle at the hem. Fitted cut."
+    },
+    "nl": {
+      "name": "Lila Jurk met Ruches",
+      "desc": "Korte met de hand gehaakte jurk in lila met brede roze bandjes en een dubbele roze en lila ruche aan de zoom. Getailleerde pasvorm."
+    }
   },
-  "nl": {
-   "name": "Lila Jurk met Ruches",
-   "desc": "Korte met de hand gehaakte jurk in lila met brede roze bandjes en een dubbele roze en lila ruche aan de zoom. Getailleerde pasvorm."
-  }
- },
- "77": {
-  "en": {
-   "name": "White Wrap Set",
-   "desc": "White hand-crocheted set: bandeau top with crossed straps and an openwork wrap skirt with a slit and side ties."
+  "77": {
+    "en": {
+      "name": "White Wrap Set",
+      "desc": "White hand-crocheted set: bandeau top with crossed straps and an openwork wrap skirt with a slit and side ties."
+    },
+    "nl": {
+      "name": "Witte Wikkel Set",
+      "desc": "Witte met de hand gehaakte set: bandeautop met gekruiste bandjes en opengewerkte wikkelrok met split en koorden opzij."
+    }
   },
-  "nl": {
-   "name": "Witte Wikkel Set",
-   "desc": "Witte met de hand gehaakte set: bandeautop met gekruiste bandjes en opengewerkte wikkelrok met split en koorden opzij."
-  }
- },
- "78": {
-  "en": {
-   "name": "Caramel Striped Wide-Leg Trousers",
-   "desc": "Hand-crocheted wide-leg trousers, gradient stripes in caramel, ochre, cream and chocolate. Waist tied with a beaded cord."
+  "78": {
+    "en": {
+      "name": "Caramel Striped Wide-Leg Trousers",
+      "desc": "Hand-crocheted wide-leg trousers, gradient stripes in caramel, ochre, cream and chocolate. Waist tied with a beaded cord."
+    },
+    "nl": {
+      "name": "Gestreepte Wijde Broek Karamel",
+      "desc": "Met de hand gehaakte wijde broek, verloop van strepen in karamel, oker, crème en chocolade. Taille vast te knopen met een koord met kralen."
+    }
   },
-  "nl": {
-   "name": "Gestreepte Wijde Broek Karamel",
-   "desc": "Met de hand gehaakte wijde broek, verloop van strepen in karamel, oker, crème en chocolade. Taille vast te knopen met een koord met kralen."
-  }
- },
- "79": {
-  "en": {
-   "name": "Turquoise & Fuchsia Set",
-   "desc": "Hand-crocheted two-piece set: openwork turquoise halter top and fitted short fuchsia skirt."
+  "79": {
+    "en": {
+      "name": "Turquoise & Fuchsia Set",
+      "desc": "Hand-crocheted two-piece set: openwork turquoise halter top and fitted short fuchsia skirt."
+    },
+    "nl": {
+      "name": "Turquoise & Fuchsia Set",
+      "desc": "Met de hand gehaakte tweedelige set: opengewerkte turquoise halter top en nauwsluitende korte fuchsia rok."
+    }
   },
-  "nl": {
-   "name": "Turquoise & Fuchsia Set",
-   "desc": "Met de hand gehaakte tweedelige set: opengewerkte turquoise halter top en nauwsluitende korte fuchsia rok."
-  }
- },
- "80": {
-  "en": {
-   "name": "White Cycling Shorts with Pink Trim",
-   "desc": "Hand-crocheted cycling shorts in white openwork stitch, pink trim at the waist and hem, long olive green ties at the sides."
+  "80": {
+    "en": {
+      "name": "White Cycling Shorts with Pink Trim",
+      "desc": "Hand-crocheted cycling shorts in white openwork stitch, pink trim at the waist and hem, long olive green ties at the sides."
+    },
+    "nl": {
+      "name": "Witte Fietsshort met Roze Biesje",
+      "desc": "Met de hand gehaakte fietsshort in witte opengewerkte steek, roze biesje aan taille en zoom, lange olijfgroene koorden opzij."
+    }
   },
-  "nl": {
-   "name": "Witte Fietsshort met Roze Biesje",
-   "desc": "Met de hand gehaakte fietsshort in witte opengewerkte steek, roze biesje aan taille en zoom, lange olijfgroene koorden opzij."
-  }
- },
- "82": {
-  "en": {
-   "name": "Cream Mesh & Fuchsia Set",
-   "desc": "Hand-crocheted two-piece set in cream openwork mesh: long-sleeved top and drawstring shorts with a fuchsia waistband. Matching fuchsia bikini not included."
+  "82": {
+    "en": {
+      "name": "Cream Mesh & Fuchsia Set",
+      "desc": "Hand-crocheted two-piece set in cream openwork mesh: long-sleeved top and drawstring shorts with a fuchsia waistband. Matching fuchsia bikini not included."
+    },
+    "nl": {
+      "name": "Crème Netset met Fuchsia",
+      "desc": "Met de hand gehaakte tweedelige set van opengewerkt crèmekleurig netwerk: top met lange mouwen en short met koordje en een fuchsia tailleband. Bijpassende fuchsia bikini niet inbegrepen."
+    }
   },
-  "nl": {
-   "name": "Crème Netset met Fuchsia",
-   "desc": "Met de hand gehaakte tweedelige set van opengewerkt crèmekleurig netwerk: top met lange mouwen en short met koordje en een fuchsia tailleband. Bijpassende fuchsia bikini niet inbegrepen."
-  }
- },
- "83": {
-  "en": {
-   "name": "Long Green Mesh Dress",
-   "desc": "Hand-crocheted long dress in forest green openwork mesh: halter neck tie, waist cut-out, high side slit and long ties."
+  "83": {
+    "en": {
+      "name": "Long Green Mesh Dress",
+      "desc": "Hand-crocheted long dress in forest green openwork mesh: halter neck tie, waist cut-out, high side slit and long ties."
+    },
+    "nl": {
+      "name": "Lange Groene Netjurk",
+      "desc": "Met de hand gehaakte lange jurk van opengewerkt bosgroen netwerk: halternek om te strikken, uitsnede in de taille, hoge split opzij en lange koorden."
+    }
   },
-  "nl": {
-   "name": "Lange Groene Netjurk",
-   "desc": "Met de hand gehaakte lange jurk van opengewerkt bosgroen netwerk: halternek om te strikken, uitsnede in de taille, hoge split opzij en lange koorden."
-  }
- },
- "84": {
-  "en": {
-   "name": "Caramel Ruffle Set",
-   "desc": "Hand-crocheted two-piece set in caramel stitch: matching bandeau top and bottom, with white ruffled edges. Choose your bottom as a skirt or as shorts."
+  "84": {
+    "en": {
+      "name": "Caramel Ruffle Set",
+      "desc": "Hand-crocheted two-piece set in caramel stitch: matching bandeau top and bottom, with white ruffled edges. Choose your bottom as a skirt or as shorts."
+    },
+    "nl": {
+      "name": "Caramel Set met Witte Ruches",
+      "desc": "Met de hand gehaakte tweedelige set in caramelkleurige steek: bandeau en bijpassend onderstuk, met witte ruches aan de randen. Kies je onderstuk als rok of als short."
+    }
   },
-  "nl": {
-   "name": "Caramel Set met Witte Ruches",
-   "desc": "Met de hand gehaakte tweedelige set in caramelkleurige steek: bandeau en bijpassend onderstuk, met witte ruches aan de randen. Kies je onderstuk als rok of als short."
+  "85": {
+    "en": {
+      "name": "Navy Striped Set with Yellow Flowers",
+      "desc": "Hand-crocheted two-piece set: bandeau top and high-waisted shorts in navy stitch with cream and red stripes, and little raised yellow flowers on the top. Crossed ties at the waist."
+    },
+    "nl": {
+      "name": "Marineblauwe Gestreepte Set met Gele Bloemen",
+      "desc": "Met de hand gehaakte tweedelige set: bandeau en short met hoge taille in marineblauwe steek, met crème en rode strepen en kleine gele bloemetjes op het topje. Gekruiste veters aan de taille."
+    }
   }
- }
 }
