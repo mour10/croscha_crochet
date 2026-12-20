@@ -870,5 +870,23 @@
       "L"
     ],
     "availability": "stock"
+  },
+  {
+    "id": 82,
+    "cat": "ensemble",
+    "name": "Ensemble Crème Filet Fuchsia",
+    "price": 70,
+    "tones": [
+      "#EFE3C8",
+      "#D81B7A"
+    ],
+    "desc": "Ensemble deux pièces crocheté à la main en maille filet ajourée écrue : haut à manches longues et petit short à cordon, ceinture fuchsia. Bikini fuchsia assorti non inclus.",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "img": "images/product-82.jpg",
+    "availability": "stock"
   }
 ]
