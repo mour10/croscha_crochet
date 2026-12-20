@@ -42,13 +42,13 @@ let currentFilter = "tout";
 let selectedSize = null;
 let selectedColor = 0;
 let customNote = "";
-let customBands = [null, null, null];
+let customBands = [null, null, null, null];
 const BAND_COLORS = [
   ["Rouge", "#C4262B"], ["Orange", "#E8731A"], ["Jaune", "#E0AE2A"], ["Vert", "#2E7D32"], ["Vert clair", "#8BC34A"], ["Bleu ciel", "#6EC1E4"],
   ["Bleu", "#1F5FBF"], ["Bleu marine", "#1B2A5C"], ["Violet", "#7B3FA0"], ["Rose", "#E75A9C"], ["Fuchsia", "#C2185B"], ["Marron", "#7A4B2A"],
   ["Blanc", "#F5F1E8"], ["Gris", "#9AA0A6"], ["Noir", "#1B1B1B"],
 ];
-const BAND_POS = ["Gauche", "Centre", "Droite"];
+const BAND_POS = ["Gauche", "Centre", "Droite", "Fleur"];
 let customActive = 0;
 function bandInk(hex) {
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -56,7 +56,7 @@ function bandInk(hex) {
 }
 function topSvg() {
   const col = b => customBands[b] === null ? "#e6dfd0" : BAND_COLORS[customBands[b]][1];
-  const flower = customBands[2] !== null ? col(2) : (customBands[0] !== null ? col(0) : "#b9b09c");
+  const flower = customBands[3] !== null ? col(3) : (customBands[2] !== null ? col(2) : "#b9b09c");
   const shape = "M30 84 Q70 62 118 38 Q150 34 174 50 Q182 66 178 84 L150 94 Q154 130 150 168 L36 168 Q32 125 30 84 Z";
   const petals = [0, 72, 144, 216, 288].map(a => `<ellipse cx="95" cy="107" rx="5.5" ry="9" transform="rotate(${a} 95 116)" fill="${flower}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>`).join("");
   return `<svg class="top-svg" viewBox="0 0 210 196" role="img" aria-label="${t("Aperçu du haut")}">
@@ -74,7 +74,7 @@ function topSvg() {
       <rect x="20" y="30" width="170" height="150" fill="url(#topShade)" pointer-events="none"/>
     </g>
     <path d="${shape}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/>
-    <g pointer-events="none">${petals}<circle cx="95" cy="116" r="4" fill="#f3e9c6" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g>
+    <g class="top-band ${customActive === 3 ? "on" : ""}" data-band="3" style="cursor:pointer">${petals}<circle cx="95" cy="116" r="4" fill="#f3e9c6" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g>
     <path d="M62 168q-2 10 2 18M138 168q2 10-2 18" stroke="${col(0)}" stroke-width="2" fill="none" stroke-linecap="round"/>
   </svg>`;
 }
@@ -83,9 +83,9 @@ function bandsInner() {
   <div class="band-preview" id="bandPreview">${BAND_POS.map((pos, b) => {
     const i = customBands[b], on = customActive === b;
     const bg = i === null ? "" : `background:${BAND_COLORS[i][1]};color:${bandInk(BAND_COLORS[i][1])}`;
-    return `<button type="button" class="band-seg ${on ? "on" : ""} ${i === null ? "empty" : ""}" data-band="${b}" style="${bg}"><small>${t(pos)}</small><b>${i === null ? "+" : t(BAND_COLORS[i][0])}</b></button>`;
+    return `<button type="button" class="band-seg ${on ? "on" : ""} ${i === null ? "empty" : ""}" data-band="${b}" style="${bg}"><small>${t(pos)}</small><b>${i === null ? (b === 3 ? t("Assortie") : "+") : t(BAND_COLORS[i][0])}</b></button>`;
   }).join("")}</div>
-  <div class="band-hint">${t("Touche une bande, puis choisis sa couleur")}</div>
+  <div class="band-hint">${t("Touche une bande (ou la fleur), puis choisis sa couleur")}</div>
   <div class="band-palette" id="bandPalette">${BAND_COLORS.map((c, i) => `<button type="button" class="pal-btn ${customBands[customActive] === i ? "active" : ""}" data-i="${i}" style="--sw:${c[1]};--ink:${bandInk(c[1])}" aria-label="${t(c[0])}" title="${t(c[0])}"><span>✓</span></button>`).join("")}</div>
   ${customBands.some(i => i !== null) ? `<button type="button" class="band-reset" id="bandReset">${t("Effacer les couleurs")}</button>` : ""}`;
 }
@@ -101,12 +101,12 @@ function customBoxHtml(p) {
 function customNoteValue(p) {
   const inp = document.getElementById("customNote");
   const text = ((inp && inp.value) || customNote || "").trim();
-  const some = customBands.some(i => i !== null), all = customBands.every(i => i !== null);
+  const some = customBands.slice(0, 3).some(i => i !== null), all = customBands.slice(0, 3).every(i => i !== null);
   if (some && !all) return { err: t("Choisis les 3 couleurs (gauche, centre, droite)") };
   if (!text && !all) return { err: t("Indique un drapeau ou choisis tes couleurs") };
   const parts = [];
   if (text) parts.push(text);
-  if (all) parts.push(t("Couleurs") + " (" + BAND_POS.map((pos, b) => t(pos).toLowerCase() + " : " + t(BAND_COLORS[customBands[b]][0])).join(", ") + ")");
+  if (all) parts.push(t("Couleurs") + " (" + BAND_POS.map((pos, b) => customBands[b] === null ? null : t(pos).toLowerCase() + " : " + t(BAND_COLORS[customBands[b]][0])).filter(Boolean).join(", ") + ")");
   return { text, note: parts.join(" · ") };
 }
 function hasColors(p) { return p.colors && p.colors.length > 1; }
@@ -335,7 +335,7 @@ function openProduct(id) {
   selectedSize = p.sizes[0];
   if (!(window._keepColor)) selectedColor = 0;
   modalQty = 1;
-  if (currentModalId !== id) { customNote = ""; customBands = [null, null, null]; customActive = 0; }
+  if (currentModalId !== id) { customNote = ""; customBands = [null, null, null, null]; customActive = 0; }
   currentModalId = id;
   const tr = pTr(p);
   document.getElementById("modalContent").innerHTML = `
@@ -407,11 +407,11 @@ function openProduct(id) {
       if (pb) {
         const i = +pb.dataset.i;
         customBands[customActive] = i;
-        const nextEmpty = customBands.findIndex(x => x === null);
+        const nextEmpty = customBands.slice(0, 3).findIndex(x => x === null);
         if (nextEmpty !== -1) customActive = nextEmpty;
         redraw(); return;
       }
-      if (e.target.closest("#bandReset")) { customBands = [null, null, null]; customActive = 0; redraw(); }
+      if (e.target.closest("#bandReset")) { customBands = [null, null, null, null]; customActive = 0; redraw(); }
     });
     document.getElementById("customNote").addEventListener("input", e => { customNote = e.target.value; });
   }
